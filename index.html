@@ -1,1 +1,108 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070f">
+  <title>KRAKSOMU — Imagine. Create. Innovate.</title>
+  <style>
+    :root{--bg:#09070f;--panel:#14101f;--panel2:#1b1429;--purple:#9b5cff;--silver:#d9d5e2;--muted:#a49bad;--line:#30243f}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#32165a 0,transparent 42%),var(--bg);color:#f7f3ff;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#09070fe8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px}
+    .mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #b78aff;border-radius:12px;color:#d9c1ff;background:linear-gradient(145deg,#32165a,#100b19);font-size:21px;box-shadow:0 0 24px #9b5cff30}
+    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}
+    .navlinks a:hover{color:white}
+    .hero{text-align:center;padding:82px 0 65px}
+    .eyebrow{display:inline-block;border:1px solid #7445a6;background:#241333;color:#d9bcff;border-radius:99px;padding:7px 13px;font-size:11px;letter-spacing:2px;font-weight:800}
+    h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-3px;margin:23px 0 15px}
+    h1 span{background:linear-gradient(90deg,#fff,#bd91ff 55%,#aaa4b8);background-clip:text;color:transparent}
+    .hero p{max-width:600px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.7}
+    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{padding:12px 19px;border-radius:12px;font-weight:800;font-size:13px;border:1px solid var(--line);background:#171121}
+    .btn.primary{background:linear-gradient(100deg,#7836c8,#a15cff);border-color:#b88aff;color:white;box-shadow:0 8px 30px #8d43db30}
+    section{padding:38px 0 58px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
+    h2{font-size:26px;margin:0 0 7px;letter-spacing:-.7px}
+    .sub{color:var(--muted);font-size:13px;margin:0}
+    .count{color:#bba4d6;font-size:11px;letter-spacing:1px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .product{position:relative;overflow:hidden;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1b1428,#100d17);transition:.2s}
+    .product:hover{transform:translateY(-3px);border-color:#8d5ac2;box-shadow:0 12px 35px #0005}
+    .product:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-65px;top:-70px;background:#9b5cff18;filter:blur(2px)}
+    .product-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+    .symbol{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#2a1a3e;border:1px solid #543879;color:#d9c0ff;font-size:20px;font-weight:900}
+    .status{font-size:10px;color:#c6b6d8;border:1px solid #493657;padding:6px 9px;border-radius:99px;white-space:nowrap}
+    .product h3{font-size:19px;letter-spacing:1px;margin:18px 0 7px}
+    .product p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:440px}
+    .open{display:inline-block;margin-top:16px;color:#c99eff;font-size:12px;font-weight:800}
+    .open:after{content:"  ↗"}
+    .about{border:1px solid var(--line);border-radius:18px;padding:22px;background:#100d17;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .about strong{display:block;letter-spacing:2px;margin-bottom:7px}
+    .about p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+    footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#82798d;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:650px){.nav{height:62px}.navlinks{gap:12px;font-size:11px}.navlinks a:nth-child(2){display:none}.hero{padding:65px 0 48px}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.product{min-height:170px}.about{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="mark">K</span><span>KRAKSOMU</span></a>
+    <nav class="navlinks"><a href="#products">Продукты</a><a href="#about">О компании</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">INDEPENDENT TECHNOLOGY BRAND</span>
+      <h1><span>IMAGINE.</span><br>CREATE. INNOVATE.</h1>
+      <p>KRAKSOMU — пространство для цифровых идей, игр, инструментов и творческих экспериментов.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#products">Исследовать продукты</a>
+        <a class="btn" href="#about">О KRAKSOMU</a>
+      </div>
+    </section>
+    <section id="products">
+      <div class="section-head">
+        <div><h2>Наши продукты</h2><p class="sub">Единая экосистема. Разные направления.</p></div>
+        <span class="count">KRAKSOMU / 2026</span>
+      </div>
+      <div class="grid">
+        <a class="product" href="./ideaforge/">
+          <div class="product-top"><span class="symbol">✦</span><span class="status">ПРОТОТИП</span></div>
+          <h3>IDEAFORGE</h3><p>Генератор идей для игр, приложений, сайтов и коротких видео.</p><span class="open">Открыть раздел</span>
+        </a>
+        <a class="product" href="./gamehub/">
+          <div class="product-top"><span class="symbol">◈</span><span class="status">В РАЗРАБОТКЕ</span></div>
+          <h3>GAMEHUB</h3><p>Игровая платформа: каталог, мини-игры, KRAKSOMU Originals и зона разработчиков.</p><span class="open">Открыть раздел</span>
+        </a>
+        <a class="product" href="./motion/">
+          <div class="product-top"><span class="symbol">▶</span><span class="status">В ПЛАНАХ</span></div>
+          <h3>MOTION</h3><p>Направление для видео, анимации и творческих медиа-проектов.</p><span class="open">Скоро</span>
+        </a>
+        <a class="product" href="./nexus/">
+          <div class="product-top"><span class="symbol">⌘</span><span class="status">В ПЛАНАХ</span></div>
+          <h3>NEXUS</h3><p>Будущий центр цифровых инструментов и связанных сервисов.</p><span class="open">Скоро</span>
+        </a>
+        <a class="product" href="./code/">
+          <div class="product-top"><span class="symbol">&lt;/&gt;</span><span class="status">В ПЛАНАХ</span></div>
+          <h3>CODE</h3><p>Программирование, эксперименты с кодом и инструменты для создателей.</p><span class="open">Скоро</span>
+        </a>
+      </div>
+    </section>
+    <section id="about">
+      <div class="about">
+        <div><strong>KRAKSOMU</strong><p>IMAGINE. CREATE. INNOVATE.<br>Создаём собственные цифровые продукты шаг за шагом.</p></div>
+        <span class="eyebrow">BLACK · PURPLE · SILVER</span>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><span>© 2026 KRAKSOMU. All rights reserved.</span><span>Independent technology project</span></footer>
+</body>
+  </html>
