@@ -1,50 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09070f">
-<title>KRAKSOMU IDEAFORGE</title>
-<link rel="icon" type="image/webp" href="./kraksomu-logo.webp">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090912">
+<title>IDEAFORGE — KRAKSOMU</title>
 <style>
-:root{--bg:#09070f;--panel:#15101f;--panel2:#1c1529;--purple:#9b4dff;--violet:#6b22d9;--silver:#e5e7eb;--muted:#a49bad;--line:#30243f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#32165a 0,transparent 42%),var(--bg);color:var(--silver);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{border-bottom:1px solid var(--line);background:#09070f}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;height:48px}.brand img{display:block;width:150px;height:48px;object-fit:contain}.back{color:#cbb7dc;font-size:13px;font-weight:700}.back:hover{color:#fff}
-.hero{text-align:center;padding:58px 0 34px}.eyebrow{display:inline-block;border:1px solid #7445ad;background:#241333;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#d7baff}.hero h1{font-size:clamp(46px,11vw,92px);line-height:.9;margin:28px 0 18px;letter-spacing:-4px}.hero h1 span{display:inline}.gradient{background:linear-gradient(90deg,#c08cff,#6f26cc);background-clip:text;-webkit-background-clip:text;color:transparent}.hero p{width:min(100%,680px);margin:auto;color:#b7adbd;line-height:1.65;font-size:17px}
-main{padding:18px 0 60px}.panel{background:linear-gradient(145deg,#1b1428,#100d17);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 60px #0006}.panel h2{margin:0 0 6px;font-size:28px}.sub{color:#aa9fb3;margin:0 0 12px;line-height:1.55}
-label{display:block;font-size:13px;font-weight:700;margin:17px 0 8px;color:#ddd4e8}select,input,textarea{width:100%;background:#09070f;border:1px solid #49315f;border-radius:12px;color:white;padding:13px 14px;font:inherit;outline:none}select:focus,input:focus,textarea:focus{border-color:#9b4dff;box-shadow:0 0 0 3px #9b4dff22}textarea{min-height:100px;resize:vertical}
-button{border:0;border-radius:12px;padding:14px 19px;background:linear-gradient(100deg,#7626d5,#a95cff);color:white;font-weight:850;font-size:14px;cursor:pointer;margin-top:20px;width:100%}button:hover{filter:brightness(1.12)}
-.result{display:none;margin-top:22px;border:1px solid #604080;background:#100b19;border-radius:14px;padding:18px;line-height:1.65;white-space:pre-wrap}.result h3{margin:0 0 10px;color:#d8baff}.hint{text-align:center;color:#756c7d;font-size:12px;margin-top:16px}
-footer{text-align:center;border-top:1px solid var(--line);padding:22px 0 30px;color:#81778c;font-size:12px;letter-spacing:1px}
-@media(min-width:700px){button{width:auto;min-width:220px}.actions{text-align:center}}
-@media(max-width:480px){.brand img{width:120px}.back{font-size:12px}}
+:root{--bg:#090912;--panel:#141422;--panel2:#1c1b2d;--purple:#9b6cff;--silver:#c9c9d7;--muted:#9998ad;--line:#302c46}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#33205b 0,transparent 48%),var(--bg);color:#f5f2ff;font:16px system-ui,Arial,sans-serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:26px 18px 50px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}.mark{width:44px;height:44px;border:1px solid var(--purple);border-radius:14px;display:grid;place-items:center;color:#d7c4ff;font-weight:900;font-size:23px;box-shadow:0 0 25px #8c58ff30}
+.brand{font-size:13px;letter-spacing:3px;color:var(--silver)}h1{font-size:clamp(30px,7vw,48px);margin:0;line-height:1.05}h1 span{color:var(--purple)}.sub{color:var(--muted);margin:10px 0 24px;line-height:1.5}
+.panel{background:linear-gradient(145deg,#191729,#11111c);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 12px 40px #0003}
+label{display:block;font-size:13px;color:var(--silver);margin:14px 0 7px}select,input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0d0d18;color:#fff;font:inherit;outline:none}select:focus,input:focus{border-color:var(--purple)}
+button{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,#7444d9,#a46dff);color:white;font-size:16px;font-weight:750;margin-top:18px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+.status{font-size:12px;color:var(--muted);margin-top:12px}.status b{color:#d5c2ff}.result{display:none}.idea{background:#10101b;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.idea h3{margin:0 0 8px;color:#d8c5ff;font-size:18px}.idea p{margin:0;color:#d3d0df;line-height:1.5}.idea small{display:block;color:var(--muted);margin-top:10px}.copy{width:auto;padding:9px 13px;margin-top:12px;font-size:13px}.foot{text-align:center;color:#77758a;font-size:12px;margin-top:28px}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="../" aria-label="На главную KRAKSOMU"><img src="./kraksomu-logo.webp" alt="KRAKSOMU" width="150" height="48"></a><a class="back" href="../">← Главная KRAKSOMU</a></div></header>
-<section class="hero wrap"><span class="eyebrow">KRAKSOMU PRODUCT 001</span><h1>IDEA<span class="gradient">FORGE</span></h1><p>Превращай задумки в первые концепции игр, приложений и сайтов. Выбери направление, опиши идею — получи структурированный старт.</p></section>
-<main class="wrap"><section class="panel">
-<h2>Создать концепцию</h2><p class="sub">Это ранний браузерный прототип. Он формирует идеи по встроенным шаблонам и пока не подключён к внешней ИИ-модели.</p>
-<label for="type">Что создаём?</label><select id="type"><option value="игры">Игру</option><option value="приложения">Приложение</option><option value="сайта">Веб-сайт</option><option value="видео">Видео</option></select>
-<label for="topic">Тема или интерес</label><input id="topic" maxlength="120" placeholder="Например: Minecraft, космос, роботы">
-<label for="audience">Для кого проект? (необязательно)</label><input id="audience" maxlength="100" placeholder="Например: для игроков и друзей">
-<label for="details">Дополнительные пожелания (необязательно)</label><textarea id="details" maxlength="400" placeholder="Что обязательно должно быть в проекте?"></textarea>
-<div class="actions"><button id="generate">СОЗДАТЬ КОНЦЕПЦИЮ</button></div>
-<div class="result" id="result" aria-live="polite"></div>
-<p class="hint">Подсказка: чем конкретнее тема и пожелания, тем полезнее будет результат.</p>
-</section></main>
-<footer>KRAKSOMU TECHNOLOGY · IMAGINE. CREATE. INNOVATE.</footer>
+<main>
+<header><div class="mark">K</div><div><div class="brand">KRAKSOMU</div><div style="font-weight:700">CREATIVE TECHNOLOGY</div></div></header>
+<h1>IDEA<span>FORGE</span></h1>
+<p class="sub">Превращай задумки в проекты. Выбери направление — получи идеи и развивай их.</p>
+<section class="panel">
+<label for="kind">Тип проекта</label>
+<select id="kind"><option value="Игра">Игра</option><option value="Приложение">Приложение</option><option value="Сайт">Сайт</option><option value="YouTube Shorts">YouTube Shorts</option></select>
+<label for="style">Стиль</label>
+<select id="style"><option>Смешной</option><option>Фантастика</option><option>Полезный</option><option>Мистика</option><option>Необычный</option></select>
+<label for="topic">Тема (необязательно)</label>
+<input id="topic" maxlength="100" placeholder="Например: Minecraft, технологии, космос">
+<button id="generate">СГЕНЕРИРОВАТЬ ИДЕИ</button>
+<div class="status" id="status">Режим: <b>локальный генератор</b>. Подключение ИИ можно включить через защищённый серверный адрес /api/ideas.</div>
+</section>
+<section class="panel result" id="results"><h2 style="margin:0 0 12px">Твои идеи</h2><div id="ideas"></div><button class="copy" id="copy">Скопировать все идеи</button></section>
+<div class="foot">KRAKSOMU © 2026 · IMAGINE. CREATE. INNOVATE.</div>
+</main>
 <script>
 const $=id=>document.getElementById(id);
-$("generate").addEventListener("click",()=>{
- const type=$("type").value, topic=$("topic").value.trim(), audience=$("audience").value.trim(), details=$("details").value.trim();
- if(!topic){$("topic").focus();$("topic").style.borderColor="#ff7777";return}
- $("topic").style.borderColor="#49315f";
- const names={игры:"Игровой проект",приложения:"Цифровое приложение",сайта:"Веб-сайт",видео:"Короткое видео"};
- const title=topic.charAt(0).toUpperCase()+topic.slice(1);
- const out=`${names[type]}: ${title}\n\n1. ОСНОВНАЯ ИДЕЯ\nСоздать ${type} на тему «${topic}»${audience?` для аудитории: ${audience}`:""}.\n\n2. ЧТО ДОЛЖНО БЫТЬ\n• Яркая главная концепция\n• Уникальные элементы\n• Понятная цель игрока или пользователя\n• Простое и запоминающееся название\n\n3. ПЕРВЫЕ ЭТАПЫ\n• Сформулировать механику и ценность проекта\n• Нарисовать прототип главного экрана\n• Создать первый рабочий вариант\n• Собрать обратную связь и улучшить проект\n\n4. ДОПОЛНИТЕЛЬНО\n${details||"Начать с простой версии и постепенно добавлять функции."}`;
- $("result").style.display="block";$("result").innerHTML="<h3>Твоя концепция готова</h3><div></div>";
- $("result").querySelector("div").textContent=out;
+const localIdeas={
+"Игра":["Создай мир, где каждое решение меняет правила игры.","Игрок исследует загадочную локацию и собирает необычные улучшения.","Добавь режим испытаний с короткими уровнями и неожиданными поворотами."],
+"Приложение":["Приложение превращает повседневные задачи в короткие челленджи.","Сделай удобное пространство для заметок, идей и мини-проектов.","Добавь систему достижений, которая помогает отслеживать прогресс."],
+"Сайт":["Создай интерактивную площадку с подборками и пользовательскими проектами.","Сделай главную страницу, которая меняется в зависимости от выбора посетителя.","Добавь каталог необычных цифровых экспериментов."],
+"YouTube Shorts":["Сними короткий сюжет с неожиданной развязкой в последние секунды.","Сравни две технологии в формате быстрого мемного противостояния.","Покажи одну идею в трёх версиях: обычной, безумной и футуристической."]
+};
+const styleLead={"Смешной":"Добавь комедийный поворот: ","Фантастика":"Перенеси действие в футуристический мир: ","Полезный":"Сделай упор на практическую пользу: ","Мистика":"Добавь загадку, которую зритель захочет разгадать: ","Необычный":"Используй неожиданный формат: "};
+function fallback(kind,style,topic){
+ const topicText=topic.trim()?` Тема: ${topic.trim()}.`:"";
+ return localIdeas[kind].map((x,i)=>({title:`Концепция ${i+1}`,description:styleLead[style]+x+topicText}));
+}
+function render(items){
+ $("ideas").innerHTML="";
+ items.slice(0,5).forEach((item,i)=>{
+  const card=document.createElement("article");card.className="idea";
+  const h=document.createElement("h3");h.textContent=item.title||`Идея ${i+1}`;
+  const p=document.createElement("p");p.textContent=item.description||String(item);
+  card.append(h,p);$("ideas").append(card);
+ });
+ $("results").style.display="block";
+}
+$("generate").addEventListener("click",async()=>{
+ const btn=$("generate"),kind=$("kind").value,style=$("style").value,topic=$("topic").value;
+ btn.disabled=true;btn.textContent="СОЗДАЮ...";
+ $("status").textContent="Проверяю защищённое подключение ИИ…";
+ try{
+  const response=await fetch("/api/ideas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,style,topic})});
+  if(!response.ok)throw new Error("AI endpoint unavailable");
+  const data=await response.json();
+  if(!Array.isArray(data.ideas)||!data.ideas.length)throw new Error("Invalid AI response");
+  render(data.ideas);$("status").innerHTML='Режим: <b>ИИ подключён</b>. Ответ получен от серверного API.';
+ }catch(e){
+  render(fallback(kind,style,topic));
+  $("status").innerHTML='Режим: <b>локальный генератор</b>. Сервер /api/ideas пока не подключён — показаны встроенные варианты.';
+ }
+ btn.disabled=false;btn.textContent="СГЕНЕРИРОВАТЬ ИДЕИ";
+});
+$("copy").addEventListener("click",async()=>{
+ const text=[...$("ideas").children].map(x=>x.innerText).join("\n\n");
+ try{await navigator.clipboard.writeText(text);$("copy").textContent="Скопировано!";}
+ catch(e){$("copy").textContent="Не удалось скопировать";}
+ setTimeout(()=>$("copy").textContent="Скопировать все идеи",1800);
 });
 </script>
 </body>
