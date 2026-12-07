@@ -7,80 +7,46 @@
 <title>KRAKSOMU GAMEHUB</title>
 <style>
 :root{--bg:#08070d;--panel:#12101b;--panel2:#191525;--purple:#9b4dff;--violet:#6b22d9;--silver:#e5e7eb;--muted:#a49bad;--line:#30283f;--green:#65d6a3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#32165a 0,transparent 42%),var(--bg);color:var(--silver);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#32165a 0,transparent 42%),var(--bg);color:var(--silver);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:#09070feF;border-bottom:1px solid var(--line)}
-nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+header{position:sticky;top:0;z-index:5;background:#09070feF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}.brand img{width:43px;height:43px;object-fit:contain}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
 .links{display:flex;gap:18px;color:var(--muted);font-size:13px}.links a:hover{color:white}
 .hero{text-align:center;padding:62px 0 42px}.eyebrow{display:inline-block;border:1px solid #7445a6;background:#241338;border-radius:99px;padding:7px 13px;color:#d9baff;font-size:11px;font-weight:800;letter-spacing:1.5px}
-h1{font-size:clamp(38px,8vw,72px);line-height:1;margin:20px 0 14px;letter-spacing:-2px}.glow{color:#b98aff;background:linear-gradient(90deg,#fff,#b98aff 55%,#aaa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1{font-size:clamp(38px,8vw,72px);line-height:1;margin:20px 0 14px;letter-spacing:-2px}.glow{background:linear-gradient(90deg,#fff,#b98aff 55%,#aaa);background-clip:text;color:transparent}
 .hero p{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.7}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{border:1px solid #5a3b7c;border-radius:12px;padding:12px 18px;font-weight:800;background:#171120;color:white;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#6e35b9,#a15cff);border-color:#b98aff}
+.btn{border:1px solid #5a3b7c;border-radius:12px;padding:12px 18px;font-weight:800;background:#171120;color:white;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#6e35b9,#a15cff);border-color:#b98aff}.btn:hover{filter:brightness(1.15)}
 section{padding:28px 0 44px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.section-head h2{margin:0;font-size:25px}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:190px;background:#0d0b13;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font:inherit}.filter{background:#171320;color:#ddd;border:1px solid var(--line);border-radius:10px;padding:10px 13px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#171321,#0e0c14);border:1px solid var(--line);border-radius:17px;padding:17px;min-height:210px;display:flex;flex-direction:column}.cover{height:94px;border-radius:12px;background:radial-gradient(circle at 70% 25%,#9b4dff88,transparent 40%),linear-gradient(135deg,#25163c,#11101a);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:14px}.card h3{margin:0 0 7px}.card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 15px}.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:11px;color:var(--muted)}.tag{border:1px solid #594078;color:#d6b7ff;border-radius:99px;padding:4px 8px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px}.panel h3{margin:0 0 8px}.panel p{color:var(--muted);line-height:1.6;font-size:14px}.panel .icon{font-size:28px;margin-bottom:10px}
+.notice{border:1px dashed #614286;background:#160f22;border-radius:14px;padding:16px;color:#cbb5e8;font-size:13px;line-height:1.6}
 footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:760px){.links{gap:10px;font-size:11px}.grid{grid-template-columns:1fr 1fr}.hero{padding-top:45px}}
-@media(max-width:480px){.links a:nth-child(2){display:none}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:760px){.links{gap:10px;font-size:11px}.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}.hero{padding-top:45px}}
+@media(max-width:480px){.links a:nth-child(2){display:none}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.brand img{width:36px;height:36px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="../">
-        <div>KRAKSOMU<small>GAMEHUB</small></div>
-      </a>
-      <div class="links">
-        <a href="#games">Игры</a>
-        <a href="../">На главную</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
+<header><div class="wrap"><nav>
+<a class="brand" href="../"><img src="logo.webp" alt="KRAKSOMU"><span>KRAKSOMU<small>GAMEHUB</small></span></a>
+<div class="links"><a href="#library">Игры</a><a href="#originals">Originals</a><a href="#developers">Разработчикам</a></div>
+</nav></div></header>
 <main class="wrap">
-  <section class="hero">
-    <span class="eyebrow">KRAKSOMU PRODUCT 002</span>
-    <h1>KRAKSOMU <span class="glow">GAMEHUB</span></h1>
-    <p>Игровой портал и прототипы интерактивных проектов. Работает прямо в браузере даже на слабых устройствах.</p>
-    <div class="actions">
-      <a class="btn primary" href="#games">Смотреть игры</a>
-      <a class="btn" href="../">На главную</a>
-    </div>
-  </section>
-
-  <section id="games">
-    <div class="section-head">
-      <div>
-        <h2>Каталог прототипов</h2>
-        <div class="sub">Ранние версии игр в разработке</div>
-      </div>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div class="cover">🪐</div>
-        <h3>Эхо-планета</h3>
-        <p>Игрок исследует неизвестную планету, где окружающий мир меняется в ответ на звуки.</p>
-        <div class="meta"><span class="tag">В разработке</span><span>v0.1</span></div>
-      </article>
-      <article class="card">
-        <div class="cover">🚀</div>
-        <h3>Последний маршрут</h3>
-        <p>Небольшая приключенческая игра о курьере в городе будущего.</p>
-        <div class="meta"><span class="tag">Прототип</span><span>v0.1</span></div>
-      </article>
-      <article class="card">
-        <div class="cover">🤖</div>
-        <h3>Мастерская роботов</h3>
-        <p>Игрок собирает робота из деталей и затем его отправляет на испытание.</p>
-        <div class="meta"><span class="tag">Концепт</span><span>v0.1</span></div>
-      </article>
-    </div>
-  </section>
+<div class="hero"><span class="eyebrow">PLAY · DISCOVER · CREATE</span><h1><span class="glow">GAMEHUB</span></h1><p>Игровая площадка KRAKSOMU: находи интересные проекты, открывай наши оригинальные игры и знакомься с независимыми разработчиками.</p><div class="actions"><a class="btn primary" href="#library">Исследовать игры</a><a class="btn" href="#originals">KRAKSOMU ORIGINALS</a></div></div>
+<section id="library"><div class="section-head"><div><h2>Игровая библиотека</h2><div class="sub">Демонстрационный каталог — первые концепции GAMEHUB.</div></div></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Найти игру..."><select id="genre" class="filter"><option value="all">Все жанры</option><option value="adventure">Приключения</option><option value="arcade">Аркады</option><option value="strategy">Стратегии</option></select></div>
+<div class="grid" id="games">
+<article class="card" data-name="neon frontier" data-genre="adventure"><div class="cover">🚀</div><h3>Neon Frontier</h3><p>Исследуй неизвестные миры в научно-фантастическом приключении.</p><div class="meta"><span class="tag">Приключения</span><span>Концепт</span></div></article>
+<article class="card" data-name="orbit rush" data-genre="arcade"><div class="cover">🪐</div><h3>Orbit Rush</h3><p>Аркадный вызов на реакцию среди планет, препятствий и ускорений.</p><div class="meta"><span class="tag">Аркада</span><span>Концепт</span></div></article>
+<article class="card" data-name="kingdom grid" data-genre="strategy"><div class="cover">🏰</div><h3>Kingdom Grid</h3><p>Планируй развитие королевства и принимай тактические решения.</p><div class="meta"><span class="tag">Стратегия</span><span>Концепт</span></div></article>
+</div><p id="empty" class="sub" hidden>Ничего не найдено. Попробуй другой запрос.</p></section>
+<section id="originals"><div class="section-head"><div><h2>KRAKSOMU ORIGINALS</h2><div class="sub">Игры, которые создаются под брендом KRAKSOMU.</div></div></div><div class="feature"><div class="panel"><div class="icon">👑</div><h3>Наши игровые проекты</h3><p>Здесь будут размещаться оригинальные игры KRAKSOMU, страницы проектов, обновления и ссылки на запуск.</p><span class="tag">Раздел готовится</span></div><div class="panel"><div class="icon">🎮</div><h3>Мини-игры</h3><p>Небольшие игры, которые можно будет запускать прямо в браузере телефона — без установки.</p><span class="tag">В разработке</span></div></div></section>
+<section id="developers"><div class="section-head"><div><h2>Developer Zone</h2><div class="sub">Пространство для независимых разработчиков.</div></div></div><div class="notice">В будущем здесь появятся карточки авторов, отправка игровых проектов на рассмотрение и правила публикации. Сейчас это демонстрационный раздел — отправка игр пока не подключена.</div></section>
 </main>
-
-<footer>
-  <div class="wrap">© 2026 KRAKSOMU TECHNOLOGY · ПРЕДСТАВЬТЕ. СОЗДАВАЙТЕ. ИННОВИРУЙТЕ.</div>
-</footer>
-</body>
-</html>
+<footer><div class="wrap">© 2026 KRAKSOMU TECHNOLOGY · IMAGINE. CREATE. INNOVATE.</div></footer>
+<script>
+const search=document.getElementById('search'),genre=document.getElementById('genre'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+function filter(){let q=search.value.trim().toLowerCase(),g=genre.value,n=0;cards.forEach(c=>{let ok=c.dataset.name.includes(q)&&(g==='all'||c.dataset.genre===g);c.hidden=!ok;if(ok)n++});empty.hidden=n!==0}
+search.addEventListener('input',filter);genre.addEventListener('change',filter);
+</script>
+</body></html>
