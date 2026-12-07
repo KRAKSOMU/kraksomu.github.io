@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>KRAKSOMU MOTION</title>
+<style>
+:root{--bg:#090711;--panel:#141020;--panel2:#1b142b;--purple:#9b5cff;--purple2:#6d35c9;--silver:#d8d3e4;--muted:#a59bb8;--line:#302342}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#39205f 0,transparent 42%),var(--bg);color:#f6f2ff;font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{padding:22px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14;position:sticky;top:0;background:#090711dd;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:2px}.mark{width:38px;height:38px;border:1px solid #b88aff;border-radius:12px;display:grid;place-items:center;color:#d9c4ff;font-size:22px;box-shadow:0 0 22px #8b4dff55}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;font-weight:600}
+nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:13px}nav a:hover{color:white}
+main{max-width:1160px;margin:auto;padding:56px 22px 80px}.eyebrow{color:#bd94ff;letter-spacing:4px;font-size:11px;font-weight:800}
+h1{font-size:clamp(42px,8vw,78px);line-height:.98;letter-spacing:-3px;margin:14px 0 18px}h1 span{color:#b58aff;text-shadow:0 0 35px #8e4cff66}
+.lead{color:#bdb4cb;max-width:620px;font-size:17px}.hero{padding:28px 0 48px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid #8f5be4;background:linear-gradient(135deg,#8e4ce0,#5c2ba8);color:white;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:750;cursor:pointer}.btn.secondary{background:#171122;border-color:#423052;color:#ded5eb}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 16px}.section-head h2{font-size:23px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#1b142a,#100d19);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:175px;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#8a4bff18;filter:blur(22px);right:-40px;top:-50px}
+.icon{width:42px;height:42px;border-radius:13px;background:#8d50e526;border:1px solid #9d6be65c;display:grid;place-items:center;font-size:21px;margin-bottom:15px}
+.card h3{margin:0 0 5px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;max-width:360px}
+.tag{display:inline-block;margin-top:15px;color:#c6a4ff;font-size:10px;letter-spacing:1.5px;font-weight:800}
+.workspace{margin-top:28px;background:#100d19;border:1px solid var(--line);border-radius:20px;padding:22px}
+.workspace h2{margin:0 0 5px;font-size:21px}.workspace>p{color:var(--muted);margin:0 0 18px;font-size:13px}
+.drop{border:1px dashed #72519b;border-radius:15px;padding:28px 18px;text-align:center;background:#171122}
+.drop strong{display:block;font-size:15px}.drop span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+input[type=file]{display:none}.filelabel{display:inline-block;margin-top:14px}
+#fileName{color:#c5a5ff;font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+footer{border-top:1px solid #ffffff14;padding:24px;text-align:center;color:#81788e;font-size:11px;letter-spacing:1px}
+@media(max-width:650px){nav{gap:12px}nav a{font-size:11px}header{padding:16px}.grid{grid-template-columns:1fr}main{padding-top:38px}h1{letter-spacing:-2px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">K</div><div>KRAKSOMU<small>MOTION STUDIO</small></div></div>
+  <nav><a href="../">HOME</a><a href="#tools">TOOLS</a><a href="#workspace">WORKSPACE</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">KRAKSOMU CREATIVE SYSTEM</div>
+    <h1>MAKE IT<br><span>MOVE.</span></h1>
+    <p class="lead">Твоя творческая студия для видео. Собирай идеи, готовь материалы и создавай собственный визуальный стиль.</p>
+    <div class="actions"><a class="btn" href="#workspace">Открыть студию</a><a class="btn secondary" href="#tools">Посмотреть инструменты</a></div>
+  </section>
+  <section id="tools">
+    <div class="section-head"><h2>Инструменты MOTION</h2><p>Творческая панель</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">✦</div><h3>AI VIDEO</h3><p>Пространство для будущей генерации видео по тексту и изображениям.</p><span class="tag">PLANNED MODULE</span></article>
+      <article class="card"><div class="icon">▣</div><h3>VIDEO EDITOR</h3><p>Подготовка и организация видеоматериалов для монтажа.</p><span class="tag">PLANNED MODULE</span></article>
+      <article class="card"><div class="icon">◈</div><h3>EFFECTS</h3><p>Коллекция визуальных эффектов, переходов и стилистических решений.</p><span class="tag">PLANNED MODULE</span></article>
+      <article class="card"><div class="icon">▤</div><h3>MY PROJECTS</h3><p>Рабочее пространство для материалов и идей твоих будущих видео.</p><span class="tag">BASIC PREVIEW</span></article>
+    </div>
+  </section>
+  <section class="workspace" id="workspace">
+    <h2>Медиа-рабочая зона</h2>
+    <p>Добавь файл, чтобы увидеть его название. Это локальный демонстрационный элемент — загрузка пока не отправляет файлы на сервер.</p>
+    <div class="drop">
+      <strong>Добавь видео или изображение</strong>
+      <span>Выбери файл на устройстве</span>
+      <label class="btn filelabel" for="mediaFile">Выбрать файл</label>
+      <input id="mediaFile" type="file" accept="video/*,image/*">
+      <div id="fileName"></div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 KRAKSOMU · IMAGINE. CREATE. INNOVATE.</footer>
+<script>
+document.getElementById('mediaFile').addEventListener('change',function(){
+ const f=this.files&&this.files[0];
+ document.getElementById('fileName').textContent=f?'Выбран файл: '+f.name:'';
+});
+</script>
+</body>
+</html>
