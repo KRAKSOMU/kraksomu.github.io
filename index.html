@@ -1,108 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09070f">
-  <title>KRAKSOMU — Imagine. Create. Innovate.</title>
-  <style>
-    :root{--bg:#09070f;--panel:#14101f;--panel2:#1b1429;--purple:#9b5cff;--silver:#d9d5e2;--muted:#a49bad;--line:#30243f}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#32165a 0,transparent 42%),var(--bg);color:#f7f3ff;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1080px,calc(100% - 36px));margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#09070fe8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
-    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px}
-    .mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #b78aff;border-radius:12px;color:#d9c1ff;background:linear-gradient(145deg,#32165a,#100b19);font-size:21px;box-shadow:0 0 24px #9b5cff30}
-    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}
-    .navlinks a:hover{color:white}
-    .hero{text-align:center;padding:82px 0 65px}
-    .eyebrow{display:inline-block;border:1px solid #7445a6;background:#241333;color:#d9bcff;border-radius:99px;padding:7px 13px;font-size:11px;letter-spacing:2px;font-weight:800}
-    h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-3px;margin:23px 0 15px}
-    h1 span{background:linear-gradient(90deg,#fff,#bd91ff 55%,#aaa4b8);background-clip:text;color:transparent}
-    .hero p{max-width:600px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.7}
-    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .btn{padding:12px 19px;border-radius:12px;font-weight:800;font-size:13px;border:1px solid var(--line);background:#171121}
-    .btn.primary{background:linear-gradient(100deg,#7836c8,#a15cff);border-color:#b88aff;color:white;box-shadow:0 8px 30px #8d43db30}
-    section{padding:38px 0 58px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
-    h2{font-size:26px;margin:0 0 7px;letter-spacing:-.7px}
-    .sub{color:var(--muted);font-size:13px;margin:0}
-    .count{color:#bba4d6;font-size:11px;letter-spacing:1px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .product{position:relative;overflow:hidden;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1b1428,#100d17);transition:.2s}
-    .product:hover{transform:translateY(-3px);border-color:#8d5ac2;box-shadow:0 12px 35px #0005}
-    .product:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-65px;top:-70px;background:#9b5cff18;filter:blur(2px)}
-    .product-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
-    .symbol{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#2a1a3e;border:1px solid #543879;color:#d9c0ff;font-size:20px;font-weight:900}
-    .status{font-size:10px;color:#c6b6d8;border:1px solid #493657;padding:6px 9px;border-radius:99px;white-space:nowrap}
-    .product h3{font-size:19px;letter-spacing:1px;margin:18px 0 7px}
-    .product p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:440px}
-    .open{display:inline-block;margin-top:16px;color:#c99eff;font-size:12px;font-weight:800}
-    .open:after{content:"  ↗"}
-    .about{border:1px solid var(--line);border-radius:18px;padding:22px;background:#100d17;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .about strong{display:block;letter-spacing:2px;margin-bottom:7px}
-    .about p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
-    footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#82798d;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:650px){.nav{height:62px}.navlinks{gap:12px;font-size:11px}.navlinks a:nth-child(2){display:none}.hero{padding:65px 0 48px}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}.product{min-height:170px}.about{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>KRAKSOMU GAMEHUB</title>
+<style>
+:root{--bg:#100d18;--panel:#191422;--panel2:#211a2d;--purple:#a879ff;--silver:#d9d5e2;--text:#f5f1fa;--muted:#aaa1b7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.topbar{height:64px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#15111e;border-bottom:1px solid #30263e;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1px;color:var(--silver);font-size:20px}.brand span{color:var(--purple)}.menu-btn{border:1px solid #49365f;background:var(--panel2);color:white;border-radius:10px;width:42px;height:42px;font-size:23px}
+.layout{display:flex;min-height:calc(100vh - 64px)}.sidebar{width:260px;flex:0 0 260px;background:#15111e;border-right:1px solid #30263e;padding:16px 12px;transition:transform .22s}
+.nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:10px;background:transparent;color:#e8e1f0;padding:12px}.nav button:hover,.nav button.active{background:#38264f;color:white}.nav .ico{width:24px;text-align:center;font-size:18px}
+main{width:min(100%,1000px);padding:28px;margin:0 auto}.page{display:none}.page.active{display:block}h1{font-size:clamp(27px,5vw,40px);line-height:1.15;margin:0 0 12px}h2{margin-top:28px}.muted{color:var(--muted)}.hero{padding:28px;border:1px solid #49365f;border-radius:18px;background:linear-gradient(135deg,#241832,#15111e 70%)}.hero p{max-width:650px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}.card{background:var(--panel);border:1px solid #33283f;border-radius:15px;padding:18px}.card h3{margin:0 0 6px}.pill,.action{display:inline-block;border:1px solid #63458a;background:#342249;color:white;border-radius:10px;padding:9px 13px;text-decoration:none}.action:hover{background:#493064}.search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #49365f;background:#171220;color:white;margin:14px 0}.game{display:flex;justify-content:space-between;gap:12px;align-items:center}.small{font-size:13px}.overlay{display:none}
+@media(max-width:760px){.sidebar{position:fixed;z-index:8;top:64px;bottom:0;left:0;transform:translateX(-105%);box-shadow:12px 0 35px #0008}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:64px 0 0;background:#0009;z-index:7}main{padding:20px 16px}.topbar{padding:0 12px}}
+@media(min-width:761px){.sidebar{position:sticky;top:64px;height:calc(100vh - 64px)}.sidebar.closed{width:76px;flex-basis:76px}.sidebar.closed .nav-label{display:none}.sidebar.closed .nav button{justify-content:center}.sidebar.closed .ico{width:auto}}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="./"><span class="mark">K</span><span>KRAKSOMU</span></a>
-    <nav class="navlinks"><a href="#products">Продукты</a><a href="#about">О компании</a></nav>
-  </div>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  <div class="brand">♛ <span>KRAKSOMU</span></div>
+  <div class="muted small">GAMEHUB</div>
 </header>
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Главное меню">
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span><span class="nav-label">Главная страница</span></button>
+    <button data-page="gamehub"><span class="ico">🎮</span><span class="nav-label">Gamehub</span></button>
+    <button data-page="support"><span class="ico">✉</span><span class="nav-label">Техподдержка</span></button>
+    <button data-page="profile"><span class="ico">👤</span><span class="nav-label">Мой профиль</span></button>
+    <button data-page="favorites"><span class="ico">♡</span><span class="nav-label">Избранное</span></button>
+    <button data-page="news"><span class="ico">▤</span><span class="nav-label">Новости и обновления</span></button>
+    <button data-page="settings"><span class="ico">⚙</span><span class="nav-label">Настройки</span></button>
+  </nav>
+</aside>
 <main>
-  <div class="wrap">
-    <section class="hero">
-      <span class="eyebrow">INDEPENDENT TECHNOLOGY BRAND</span>
-      <h1><span>IMAGINE.</span><br>CREATE. INNOVATE.</h1>
-      <p>KRAKSOMU — пространство для цифровых идей, игр, инструментов и творческих экспериментов.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#products">Исследовать продукты</a>
-        <a class="btn" href="#about">О KRAKSOMU</a>
-      </div>
-    </section>
-    <section id="products">
-      <div class="section-head">
-        <div><h2>Наши продукты</h2><p class="sub">Единая экосистема. Разные направления.</p></div>
-        <span class="count">KRAKSOMU / 2026</span>
-      </div>
-      <div class="grid">
-        <a class="product" href="./ideaforge/">
-          <div class="product-top"><span class="symbol">✦</span><span class="status">ПРОТОТИП</span></div>
-          <h3>IDEAFORGE</h3><p>Генератор идей для игр, приложений, сайтов и коротких видео.</p><span class="open">Открыть раздел</span>
-        </a>
-        <a class="product" href="./gamehub/">
-          <div class="product-top"><span class="symbol">◈</span><span class="status">В РАЗРАБОТКЕ</span></div>
-          <h3>GAMEHUB</h3><p>Игровая платформа: каталог, мини-игры, KRAKSOMU Originals и зона разработчиков.</p><span class="open">Открыть раздел</span>
-        </a>
-        <a class="product" href="./motion/">
-          <div class="product-top"><span class="symbol">▶</span><span class="status">В ПЛАНАХ</span></div>
-          <h3>MOTION</h3><p>Направление для видео, анимации и творческих медиа-проектов.</p><span class="open">Скоро</span>
-        </a>
-        <a class="product" href="./nexus/">
-          <div class="product-top"><span class="symbol">⌘</span><span class="status">В ПЛАНАХ</span></div>
-          <h3>NEXUS</h3><p>Будущий центр цифровых инструментов и связанных сервисов.</p><span class="open">Скоро</span>
-        </a>
-        <a class="product" href="./code/">
-          <div class="product-top"><span class="symbol">&lt;/&gt;</span><span class="status">В ПЛАНАХ</span></div>
-          <h3>CODE</h3><p>Программирование, эксперименты с кодом и инструменты для создателей.</p><span class="open">Скоро</span>
-        </a>
-      </div>
-    </section>
-    <section id="about">
-      <div class="about">
-        <div><strong>KRAKSOMU</strong><p>IMAGINE. CREATE. INNOVATE.<br>Создаём собственные цифровые продукты шаг за шагом.</p></div>
-        <span class="eyebrow">BLACK · PURPLE · SILVER</span>
-      </div>
-    </section>
+<section class="page active" id="home">
+  <div class="hero"><div class="pill">Платформа игр</div><h1>KRAKSOMU GAMEHUB</h1><p>Играй, открывай новые проекты и знакомься с играми независимых разработчиков. Это стартовая версия платформы.</p><button class="action" data-go="gamehub">Открыть Gamehub →</button></div>
+  <h2>Разделы платформы</h2><div class="grid">
+    <article class="card"><h3>🎮 Каталог игр</h3><p class="muted">Поиск и просмотр доступных игр.</p></article>
+    <article class="card"><h3>⚡ Мини-игры</h3><p class="muted">Небольшие игры прямо в браузере.</p></article>
+    <article class="card"><h3>👑 Originals</h3><p class="muted">Оригинальные проекты KRAKSOMU.</p></article>
+    <article class="card"><h3>🧑‍💻 Разработчикам</h3><p class="muted">Раздел для независимых авторов.</p></article>
   </div>
+</section>
+<section class="page" id="gamehub">
+  <h1>Gamehub</h1><p class="muted">Каталог и игровые направления KRAKSOMU.</p>
+  <input class="search" id="gameSearch" placeholder="Поиск по каталогу…" aria-label="Поиск игр">
+  <div class="grid" id="gameList">
+    <article class="card game" data-name="мини игры"><div><h3>⚡ Мини-игры</h3><div class="muted small">Быстрые браузерные игры</div></div><span class="pill">Скоро</span></article>
+    <article class="card game" data-name="kraksomu originals"><div><h3>👑 KRAKSOMU Originals</h3><div class="muted small">Собственные игры платформы</div></div><span class="pill">Скоро</span></article>
+    <article class="card game" data-name="игры разработчиков indie"><div><h3>🧑‍💻 Игры разработчиков</h3><div class="muted small">Инди-проекты сообщества</div></div><span class="pill">Скоро</span></article>
+  </div>
+  <p class="muted small">Игровые карточки пока демонстрационные: сами игры ещё не подключены.</p>
+</section>
+<section class="page" id="support">
+  <h1>Техподдержка</h1><div class="card"><h3>Нужна помощь?</h3><p class="muted">Напиши команде KRAKSOMU. Опиши проблему и, если можешь, приложи скриншот в письме.</p><a class="action" href="mailto:nepro67@gmail.com?subject=KRAKSOMU%20-%20%D0%A2%D0%B5%D1%85%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0">Написать: nepro67@gmail.com</a></div>
+</section>
+<section class="page" id="profile">
+  <h1>Мой профиль</h1><div class="card"><h3>Гость</h3><p class="muted">В этой версии регистрация и вход ещё не подключены.</p></div>
+</section>
+<section class="page" id="favorites">
+  <h1>Избранное</h1><div class="card"><p class="muted">Здесь будут отображаться сохранённые игры. Сохранение пока не подключено.</p></div>
+</section>
+<section class="page" id="news">
+  <h1>Новости и обновления</h1><div class="card"><h3>Первый этап KRAKSOMU GAMEHUB</h3><p class="muted">Создана базовая структура сайта и навигации.</p></div>
+</section>
+<section class="page" id="settings">
+  <h1>Настройки</h1><div class="card"><h3>Внешний вид</h3><p class="muted">Тема: чёрная, фиолетовая и серебряная.</p><button class="action" id="compactBtn">Свернуть меню на компьютере</button></div>
+</section>
 </main>
-<footer class="wrap"><span>© 2026 KRAKSOMU. All rights reserved.</span><span>Independent technology project</span></footer>
+</div>
+<script>
+const sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay'), menuBtn=document.getElementById('menuBtn');
+function toggleMenu(){if(innerWidth<=760){sidebar.classList.toggle('open');overlay.classList.toggle('show');menuBtn.setAttribute('aria-expanded',sidebar.classList.contains('open'));}else{sidebar.classList.toggle('closed');}}
+menuBtn.addEventListener('click',toggleMenu);
+overlay.addEventListener('click',()=>{sidebar.classList.remove('open');overlay.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(innerWidth<=760){sidebar.classList.remove('open');overlay.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}window.scrollTo(0,0);}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.getElementById('compactBtn').addEventListener('click',()=>{if(innerWidth>760)sidebar.classList.toggle('closed');else alert('На телефоне меню открывается кнопкой ☰.');});
+document.getElementById('gameSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#gameList .card').forEach(c=>c.hidden=!c.dataset.name.includes(q));});
+let touchStartX=0,touchStartY=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;touchStartY=e.changedTouches[0].screenY;},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX,dy=e.changedTouches[0].screenY-touchStartY;if(Math.abs(dx)<75||Math.abs(dy)>90)return;if(dx>0&&touchStartX<35){sidebar.classList.add('open');overlay.classList.add('show');menuBtn.setAttribute('aria-expanded','true');}else if(dx<0&&sidebar.classList.contains('open')){sidebar.classList.remove('open');overlay.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}},{passive:true});
+</script>
 </body>
-  </html>
+</html>
