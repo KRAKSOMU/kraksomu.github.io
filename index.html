@@ -1,465 +1,106 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100d18">
-<title>KRAKSOMU — Technology Hub</title>
+<title>KRAKSOMU — Technology Ecosystem</title>
 <style>
-:root{
-  --bg:#0d0b12;--surface:#17131f;--surface2:#211a2c;
-  --line:#382b48;--purple:#a879ff;--silver:#d9d5e2;
-  --text:#f7f3fc;--muted:#aaa1b7;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
-font:15px/1.55 system-ui,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.topbar{
-height:68px;display:flex;align-items:center;gap:13px;
-padding:0 16px;background:#12101a;border-bottom:1px solid var(--line);
-position:sticky;top:0;z-index:30
-}
-.menu-btn{
-width:48px;height:48px;border:1px solid #55406c;
-background:var(--surface2);color:white;border-radius:13px;font-size:25px
-}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;
-color:var(--silver);font-weight:900;font-size:20px}
-.logo-mark{
-width:40px;height:40px;display:grid;place-items:center;
-border-radius:12px;background:linear-gradient(145deg,#35214d,#17121f);
-border:1px solid #7954a1;color:#d7c0ff;font-size:23px
-}
-.brand-name span{color:var(--purple)}
-.top-spacer{flex:1}
-.layout{display:flex;min-height:calc(100vh - 68px)}
-.sidebar{
-width:264px;flex:0 0 264px;background:#12101a;
-border-right:1px solid var(--line);padding:15px 12px;
-position:sticky;top:68px;height:calc(100vh - 68px);
-overflow-y:auto;transition:transform .22s,width .2s
-}
-.nav-label{padding:12px 11px 5px;color:#82768f;
-font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
-.nav{display:grid;gap:5px}
-.nav button{
-display:flex;align-items:center;gap:12px;width:100%;
-border:0;border-radius:11px;background:transparent;color:#e7e0ef;
-text-align:left;padding:11px;min-height:44px
-}
-.nav button:hover,.nav button.active{background:#352447;color:white}
-.nav button.active{box-shadow:inset 3px 0 var(--purple)}
-.ico{width:23px;flex:0 0 23px;text-align:center;font-size:18px}
-.sidebar-foot{border-top:1px solid var(--line);margin-top:15px;
-padding:13px 10px;color:var(--muted);font-size:11px}
-main{width:min(1120px,100%);padding:30px 25px 60px;margin:0 auto}
-.page{display:none}
-.page.active{display:block;animation:appear .2s ease}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}
-h2{font-size:22px;margin:28px 0 12px}
-h3{font-size:16px;margin:0 0 7px}
-p{margin:7px 0}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.eyebrow{color:#c6a7f7;text-transform:uppercase;
-letter-spacing:1.5px;font-size:11px;font-weight:700}
-.hero{
-padding:34px;border:1px solid #5a4074;border-radius:22px;
-background:radial-gradient(ellipse at 85% 10%,#55347c66,transparent 42%),
-linear-gradient(130deg,#261936,#17121f 65%,#111018);
-position:relative;overflow:hidden
-}
-.hero-content{position:relative;z-index:1;max-width:680px}
-.hero p{max-width:610px;color:#c8bfd2;font-size:17px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{
-display:inline-flex;align-items:center;justify-content:center;
-padding:10px 15px;border-radius:11px;border:1px solid #63478a;
-background:#39244f;color:white;text-decoration:none;font-weight:650
-}
-.btn:hover{background:#4b3067}
-.btn.secondary{background:#1b1723;border-color:#4a3b58}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{
-background:linear-gradient(155deg,#1d1827,#15121b);
-border:1px solid #352a43;border-radius:16px;padding:18px;min-width:0
-}
-.card p{color:var(--muted);font-size:13px}
-.product-card{min-height:180px;display:flex;flex-direction:column;
-align-items:flex-start;gap:10px}
-.product-icon{
-width:42px;height:42px;border-radius:13px;display:grid;
-place-items:center;background:#342447;border:1px solid #594072;font-size:21px
-}
-.product-card .btn{margin-top:auto;font-size:13px;padding:8px 12px}
-.tag{font-size:10px;color:#d5c0f5;border:1px solid #62477e;
-border-radius:99px;padding:4px 8px}
-.section-head{display:flex;align-items:end;justify-content:space-between;
-gap:12px;margin:28px 0 12px}
-.section-head h2{margin:0}
-.search{
-width:100%;padding:12px 14px;border-radius:11px;
-border:1px solid #49365f;background:#171220;color:white;margin:15px 0
-}
-.notice{border:1px solid #51406a;background:#21192c;padding:13px 15px;
-border-radius:12px;color:#d8cde5;font-size:13px;margin-top:14px}
-.setting-row{display:flex;justify-content:space-between;align-items:center;
-gap:14px;padding:13px 0;border-bottom:1px solid #302638}
-.setting-row p{margin:3px 0;color:var(--muted);font-size:12px}
-.switch{width:43px;height:24px;accent-color:#8052b4;flex-shrink:0}
-input[type=text],input[type=email],select{
-background:#100d16;border:1px solid #493b58;color:white;
-border-radius:9px;padding:10px;width:100%;max-width:420px
-}
-.overlay{display:none}
-@media(max-width:760px){
- .topbar{padding:0 12px}
- .sidebar{
- position:fixed;z-index:25;top:68px;bottom:0;left:0;
- height:auto;width:275px;transform:translateX(-110%);
- box-shadow:16px 0 40px #0009
- }
- .sidebar.open{transform:translateX(0)}
- .overlay.show{display:block;position:fixed;inset:68px 0 0;
- background:#0009;z-index:24}
- main{padding:22px 15px 45px}
- .hero{padding:25px 20px}
-}
-@media(min-width:761px){
- .sidebar.collapsed{width:76px;flex-basis:76px}
- .sidebar.collapsed .nav-label,
- .sidebar.collapsed .nav-text,
- .sidebar.collapsed .sidebar-foot{display:none}
- .sidebar.collapsed .nav button{justify-content:center}
- .sidebar.collapsed .ico{width:auto;flex-basis:auto}
-}
+:root{--bg:#0c0a11;--panel:#15111d;--panel2:#1d1728;--text:#f4f0fb;--muted:#aaa0b8;--purple:#9b5cff;--purple2:#6d35c8;--silver:#c9c5d2;--line:#30263e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% -10%,#291743 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:66px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 18px;background:#100d18ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.menu-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:white;font-size:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:1.3px}.brand-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#b987ff,#6030b4);color:#fff;font-size:20px;box-shadow:0 0 22px #8e4ee755}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600}.top-spacer{flex:1}.status{color:var(--silver);font-size:12px}
+.layout{display:flex;min-height:calc(100vh - 66px)}.sidebar{width:264px;flex:0 0 264px;background:#110e18;border-right:1px solid var(--line);padding:18px 13px;transition:transform .25s,width .25s;z-index:30}.nav-label{margin:12px 10px 7px;color:#81768f;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;margin:3px 0;border:1px solid transparent;border-radius:12px;background:transparent;color:#d8d1e2;text-align:left}.nav-btn .ico{width:23px;text-align:center;font-size:17px}.nav-btn:hover,.nav-btn.active{background:#241936;border-color:#493064;color:white}.nav-btn.active{box-shadow:inset 3px 0 var(--purple)}.sidebar-foot{margin:20px 8px 0;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.main{min-width:0;flex:1;padding:28px clamp(16px,4vw,48px) 60px;max-width:1400px;margin:0 auto;width:100%}.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{padding:clamp(24px,5vw,54px);border:1px solid #4a3265;border-radius:26px;background:linear-gradient(125deg,#241536,#15101f 60%,#21132e);position:relative;overflow:hidden}.hero:after{content:"K";position:absolute;right:5%;top:-45px;font-size:260px;font-weight:900;color:#ffffff08;pointer-events:none}.eyebrow{color:#c49aff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.04;margin:12px 0}.gradient{background:linear-gradient(90deg,#fff,#b78aff,#c8c5d2);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:620px;color:#c5bacf;margin:0 0 22px}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 16px;background:var(--panel2);color:white;font-weight:700}.btn.primary{background:linear-gradient(120deg,#9854ed,#6934b5);border-color:#a36aff}.btn:hover{filter:brightness(1.16);transform:translateY(-1px)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#191421,#120f18);border-radius:var(--radius);padding:19px;min-height:160px;display:flex;flex-direction:column;gap:9px}.card:hover{border-color:#76509e}.card-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#302044;font-size:22px}.card h3{margin:0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;flex:1}.card .btn{align-self:flex-start;padding:8px 12px;font-size:13px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.field{width:min(100%,420px);padding:12px 14px;background:#17121f;border:1px solid var(--line);border-radius:12px;color:white;outline:none}.field:focus{border-color:var(--purple)}.muted{color:var(--muted)}.notice{padding:15px;border:1px dashed #65458a;border-radius:14px;color:#c9bfd4;background:#1a1324;margin-top:15px}.setting{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}.setting strong{display:block}.setting small{color:var(--muted)}.toggle{width:48px;height:27px;border-radius:20px;border:0;background:#554b60;position:relative}.toggle:after{content:"";position:absolute;width:19px;height:19px;left:4px;top:4px;border-radius:50%;background:white;transition:.2s}.toggle.on{background:var(--purple)}.toggle.on:after{left:25px}.overlay{display:none;position:fixed;inset:66px 0 0;background:#0009;z-index:25}.overlay.show{display:block}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2b2038;border:1px solid #76509e;color:white;padding:11px 16px;border-radius:12px;z-index:60;box-shadow:0 8px 30px #0008;display:none;max-width:90vw}.toast.show{display:block}.footer{margin-top:35px;color:#776d82;font-size:12px;text-align:center}
+body.compact .sidebar{width:82px;flex-basis:82px}body.compact .nav-btn{justify-content:center}body.compact .nav-btn .nav-text,body.compact .nav-label,body.compact .sidebar-foot{display:none}
+body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:760px){.sidebar{position:fixed;left:0;top:66px;bottom:0;width:275px;transform:translateX(-105%);box-shadow:15px 0 40px #0008}.sidebar.open{transform:translateX(0)}body.compact .sidebar{width:275px;flex-basis:275px}body.compact .nav-btn{justify-content:flex-start}body.compact .nav-btn .nav-text{display:inline}.main{padding-top:18px}.status{display:none}}
 </style>
 </head>
 <body>
-
+<div class="app">
 <header class="topbar">
-<button class="menu-btn" id="menuBtn" aria-label="Открыть меню"
-aria-expanded="false">☰</button>
-<a class="brand" href="#home">
-<span class="logo-mark">♛K</span>
-<span class="brand-name">KRAK<span>SOMU</span></span>
-</a>
-<span class="top-spacer"></span>
+<button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+<div class="brand"><div class="brand-mark">♛K</div><div>KRAKSOMU<small>TECHNOLOGY ECOSYSTEM</small></div></div>
+<div class="top-spacer"></div><div class="status">Единая цифровая платформа</div>
 </header>
-
-<div class="overlay" id="overlay"></div>
-
 <div class="layout">
 <aside class="sidebar" id="sidebar">
-<nav class="nav">
-<div class="nav-label">Платформа</div>
-<button data-page="home"><span class="ico">⌂</span><span class="nav-text">Главная</span></button>
-<button data-page="products"><span class="ico">▦</span><span class="nav-text">Все продукты</span></button>
-
-<div class="nav-label">Продукты KRAKSOMU</div>
-<button data-page="ideaforge"><span class="ico">💡</span><span class="nav-text">IDEAFORGE</span></button>
-<button data-page="gamehub"><span class="ico">🎮</span><span class="nav-text">GAMEHUB</span></button>
-<button data-page="motion"><span class="ico">🎬</span><span class="nav-text">MOTION</span></button>
-<button data-page="nexus"><span class="ico">✧</span><span class="nav-text">NEXUS</span></button>
-<button data-page="code"><span class="ico">⌘</span><span class="nav-text">CODE</span></button>
-
-<div class="nav-label">Аккаунт и помощь</div>
-<button data-page="profile"><span class="ico">👤</span><span class="nav-text">Мой профиль</span></button>
-<button data-page="favorites"><span class="ico">♡</span><span class="nav-text">Избранное</span></button>
-<button data-page="news"><span class="ico">▤</span><span class="nav-text">Новости</span></button>
-<button data-page="support"><span class="ico">✉</span><span class="nav-text">Техподдержка</span></button>
-<button data-page="settings"><span class="ico">⚙</span><span class="nav-text">Настройки</span></button>
-</nav>
-<div class="sidebar-foot">KRAKSOMU © 2026<br>Technology of the future</div>
+<div class="nav-label">Главное</div>
+<button class="nav-btn active" data-page="home"><span class="ico">⌂</span><span class="nav-text">Главная</span></button>
+<button class="nav-btn" data-page="products"><span class="ico">▦</span><span class="nav-text">Все продукты</span></button>
+<div class="nav-label">Продукты</div>
+<button class="nav-btn" data-page="ideaforge"><span class="ico">💡</span><span class="nav-text">IDEAFORGE</span></button>
+<button class="nav-btn" data-page="gamehub"><span class="ico">🎮</span><span class="nav-text">GAMEHUB</span></button>
+<button class="nav-btn" data-page="motion"><span class="ico">🎬</span><span class="nav-text">MOTION</span></button>
+<button class="nav-btn" data-page="nexus"><span class="ico">✦</span><span class="nav-text">NEXUS</span></button>
+<button class="nav-btn" data-page="code"><span class="ico">⌘</span><span class="nav-text">CODE</span></button>
+<div class="nav-label">Личное</div>
+<button class="nav-btn" data-page="favorites"><span class="ico">☆</span><span class="nav-text">Избранное</span></button>
+<button class="nav-btn" data-page="profile"><span class="ico">◉</span><span class="nav-text">Профиль</span></button>
+<div class="nav-label">Поддержка</div>
+<button class="nav-btn" data-page="support"><span class="ico">✉</span><span class="nav-text">Техподдержка</span></button>
+<button class="nav-btn" data-page="settings"><span class="ico">⚙</span><span class="nav-text">Настройки</span></button>
+<div class="sidebar-foot">KRAKSOMU © 2026<br>Одна экосистема. Много возможностей.</div>
 </aside>
-
-<main>
-
-<section class="page" id="home">
-<div class="hero">
-<div class="hero-content">
-<div class="eyebrow">Одна платформа • много возможностей</div>
-<h1>KRAKSOMU</h1>
-<p>Технологическая платформа с собственными продуктами для игр, идей, творчества и разработки. Выбирай направление и исследуй возможности.</p>
-<div class="actions">
-<button class="btn" data-go="products">Все продукты →</button>
-<button class="btn secondary" data-go="about">О компании</button>
-</div>
-</div>
-</div>
-<div class="section-head"><h2>Продукты KRAKSOMU</h2><span class="muted small">Единая экосистема</span></div>
+<div class="overlay" id="overlay"></div>
+<main class="main">
+<section class="page active" id="page-home">
+<div class="hero"><div class="eyebrow">Добро пожаловать в экосистему</div><h1>Технологии.<br><span class="gradient">Без границ.</span></h1><p>KRAKSOMU объединяет инструменты для идей, игр, видео, искусственного интеллекта и программирования в одной платформе.</p><div class="actions"><button class="btn primary" data-go="products">Открыть продукты →</button><button class="btn" data-go="support">Связаться с нами</button></div></div>
+<div class="section-head"><div><h2>Продукты KRAKSOMU</h2><p>Выбери направление и открой его страницу.</p></div></div>
 <div class="grid">
-<article class="card product-card"><span class="product-icon">💡</span><span class="tag">Идеи и планирование</span><h3>IDEAFORGE</h3><p>Придумывай и развивай идеи для проектов, приложений, игр и контента.</p><button class="btn" data-go="ideaforge">Открыть раздел</button></article>
-<article class="card product-card"><span class="product-icon">🎮</span><span class="tag">Игры</span><h3>GAMEHUB</h3><p>Каталог игр, мини-игры, оригинальные проекты и раздел разработчиков.</p><button class="btn" data-go="gamehub">Открыть раздел</button></article>
-<article class="card product-card"><span class="product-icon">🎬</span><span class="tag">Видео</span><h3>MOTION</h3><p>Направление для создания и редактирования коротких видео.</p><button class="btn" data-go="motion">Открыть раздел</button></article>
-<article class="card product-card"><span class="product-icon">✧</span><span class="tag">Помощник</span><h3>NEXUS</h3><p>Концепция умного помощника для задач, планов и идей.</p><button class="btn" data-go="nexus">Открыть раздел</button></article>
-<article class="card product-card"><span class="product-icon">⌘</span><span class="tag">Разработка</span><h3>CODE</h3><p>Инструменты и материалы для обучения программированию.</p><button class="btn" data-go="code">Открыть раздел</button></article>
-</div>
-<div class="notice">Стартовая версия экосистемы. Функции продуктов будем подключать постепенно.</div>
-</section>
-
-<section class="page" id="products">
-<div class="eyebrow">Экосистема</div><h1>Все продукты</h1>
-<p class="muted">Пять направлений KRAKSOMU в одном месте.</p>
-<div class="grid">
-<article class="card product-card"><span class="product-icon">💡</span><h3>IDEAFORGE</h3><p>Идеи и проекты.</p><button class="btn" data-go="ideaforge">Перейти</button></article>
-<article class="card product-card"><span class="product-icon">🎮</span><h3>GAMEHUB</h3><p>Игровая платформа.</p><button class="btn" data-go="gamehub">Перейти</button></article>
-<article class="card product-card"><span class="product-icon">🎬</span><h3>MOTION</h3><p>Создание видео.</p><button class="btn" data-go="motion">Перейти</button></article>
-<article class="card product-card"><span class="product-icon">✧</span><h3>NEXUS</h3><p>Умный помощник.</p><button class="btn" data-go="nexus">Перейти</button></article>
-<article class="card product-card"><span class="product-icon">⌘</span><h3>CODE</h3><p>Программирование.</p><button class="btn" data-go="code">Перейти</button></article>
-</div>
-</section>
-
-<section class="page" id="ideaforge">
-<div class="eyebrow">KRAKSOMU product</div><h1>💡 IDEAFORGE</h1>
-<p class="muted">Место, где идеи превращаются в планы.</p>
-<div class="grid">
-<article class="card"><h3>Генератор идей</h3><p>Поиск идей для приложений, игр и видео.</p></article>
-<article class="card"><h3>План проекта</h3><p>Разделение большой идеи на этапы.</p></article>
-<article class="card"><h3>Банк идей</h3><p>Место для будущих идей и проектов.</p></article>
-</div>
-<div class="notice">Концепция интерфейса. Генерация и сохранение пока не подключены.</div>
-</section>
-
-<section class="page" id="gamehub">
-<div class="eyebrow">KRAKSOMU product</div><h1>🎮 GAMEHUB</h1>
-<p class="muted">Игровое пространство KRAKSOMU.</p>
-<input class="search" id="gameSearch" placeholder="Найти раздел или игру…">
-<div class="grid" id="gameList">
-<article class="card" data-search="каталог игры"><h3>Каталог игр</h3><p>Поиск и просмотр игровых проектов.</p></article>
-<article class="card" data-search="мини игры браузер"><h3>Мини-игры</h3><p>Небольшие игры прямо в браузере.</p></article>
-<article class="card" data-search="originals оригинальные игры"><h3>KRAKSOMU Originals</h3><p>Собственные игровые проекты.</p></article>
-<article class="card" data-search="разработчики инди"><h3>Разработчикам</h3><p>Место для независимых авторов.</p></article>
-</div>
-<div class="notice">Карточки демонстрационные. Игры ещё не подключены.</div>
-</section>
-
-<section class="page" id="motion">
-<div class="eyebrow">KRAKSOMU product</div><h1>🎬 MOTION</h1>
-<p class="muted">Творческое направление для коротких видео.</p>
-<div class="grid">
-<article class="card"><h3>Идеи для роликов</h3><p>Подбор концепций и сценариев.</p></article>
-<article class="card"><h3>Видео-проекты</h3><p>Организация проектов и материалов.</p></article>
-<article class="card"><h3>Инструменты</h3><p>Будущее рабочее пространство для видео.</p></article>
-</div>
-<div class="notice">Раздел находится на стадии концепции.</div>
-</section>
-
-<section class="page" id="nexus">
-<div class="eyebrow">KRAKSOMU product</div><h1>✧ NEXUS</h1>
-<p class="muted">Концепция помощника для повседневных задач.</p>
-<div class="grid">
-<article class="card"><h3>Помощь с задачами</h3><p>Понятные шаги для решения задач.</p></article>
-<article class="card"><h3>Планировщик</h3><p>Структурирование дел и проектов.</p></article>
-<article class="card"><h3>Работа с идеями</h3><p>Связь с экосистемой IDEAFORGE.</p></article>
-</div>
-<div class="notice">Раздел находится на стадии концепции.</div>
-</section>
-
-<section class="page" id="code">
-<div class="eyebrow">KRAKSOMU product</div><h1>⌘ CODE</h1>
-<p class="muted">Обучение программированию и создание проектов.</p>
-<div class="grid">
-<article class="card"><h3>Обучение</h3><p>Материалы для изучения основ кода.</p></article>
-<article class="card"><h3>Проекты</h3><p>Организация собственных разработок.</p></article>
-<article class="card"><h3>Справочник</h3><p>Подсказки и полезные примеры.</p></article>
-</div>
-<div class="notice">Раздел находится на стадии концепции.</div>
-</section>
-
-<section class="page" id="profile">
-<h1>Мой профиль</h1>
-<div class="card"><h3>Гость</h3><p>Вход и регистрация пока не подключены.</p></div>
-</section>
-
-<section class="page" id="favorites">
-<h1>Избранное</h1>
-<div class="card"><p>Здесь будут сохранённые продукты и игры. Сохранение пока не подключено.</p></div>
-</section>
-
-<section class="page" id="news">
-<h1>Новости и обновления</h1>
-<div class="card"><span class="tag">Старт проекта</span><h3>Обновлена структура KRAKSOMU</h3><p>Добавлена навигация по пяти направлениям.</p></div>
-</section>
-
-<section class="page" id="support">
-<h1>Техподдержка</h1>
-<div class="card"><h3>Связаться с KRAKSOMU</h3>
-<p>Опиши проблему или предложение в письме.</p>
-<div class="actions"><a class="btn" href="mailto:nepro67@gmail.com?subject=KRAKSOMU%20Support">Написать на nepro67@gmail.com</a></div>
-</div>
-</section>
-
-<section class="page" id="about">
-<h1>О KRAKSOMU</h1>
-<div class="card"><h3>Technology of the future</h3>
-<p>KRAKSOMU — проект технологической компании с несколькими цифровыми продуктами. Цель — объединить игры, творчество и разработку в одной экосистеме.</p></div>
-</section>
-
-<section class="page" id="settings">
-<h1>Настройки</h1>
-<p class="muted">Настройки интерфейса этого браузера.</p>
-<div class="card">
-<div class="setting-row"><div><b>Компактное меню</b><p>Свернуть боковую панель на компьютере.</p></div><input class="switch" type="checkbox" id="compactToggle"></div>
-<div class="setting-row"><div><b>Анимации интерфейса</b><p>Плавные переходы.</p></div><input class="switch" type="checkbox" id="motionToggle" checked></div>
-<div class="setting-row"><div><b>Подтверждение перехода</b><p>Сообщение при открытии раздела.</p></div><input class="switch" type="checkbox" id="confirmToggle"></div>
-<div class="setting-row"><div><b>Язык</b><p>Язык интерфейса.</p></div><select id="languageSelect"><option value="ru">Русский</option><option value="en">English — позже</option></select></div>
-<div class="setting-row"><div><b>Цветовая тема</b><p>Фирменная палитра.</p></div><span class="tag">Чёрный • фиолетовый • серебряный</span></div>
-</div>
-<div class="notice">Настройки сохраняются в этом браузере.</div>
-</section>
-
-</main>
-</div>
-
+<article class="card"><div class="card-icon">💡</div><h3>IDEAFORGE</h3><p>Пространство для идей, планов и творческих проектов.</p><button class="btn" data-go="ideaforge">Открыть</button></article>
+<article class="card"><div class="card-icon">🎮</div><h3>GAMEHUB</h3><p>Каталог игр, мини-игры и площадка инди-разработчиков.</p><button class="btn" data-go="gamehub">Открыть</button></article>
+<article class="card"><div class="card-icon">🎬</div><h3>MOTION</h3><p>Раздел для видеотворчества и работы с медиаконтентом.</p><button class="btn" data-go="motion">Открыть</button></article>
+<article class="card"><div class="card-icon">✦</div><h3>NEXUS</h3><p>Концепция интеллектуального помощника KRAKSOMU.</p><button class="btn" data-go="nexus">Открыть</button></article>
+<article class="card"><div class="card-icon">⌘</div><h3>CODE</h3><p>Инструменты и материалы для программирования.</p><button class="btn" data-go="code">Открыть</button></article>
+</div></section>
+<section class="page" id="page-products"><div class="eyebrow">Экосистема KRAKSOMU</div><h1>Все продукты</h1><p class="muted">Каждый продукт — отдельное направление единой платформы.</p><div class="grid" id="productGrid"></div></section>
+<section class="page" id="page-ideaforge"><div class="eyebrow">Продукт KRAKSOMU</div><h1>💡 IDEAFORGE</h1><p class="muted">Место, где идеи превращаются в понятные проекты.</p><div class="grid"><article class="card"><h3>Блокнот идей</h3><p>Записывай идеи в этом браузере. Данные сохраняются локально на устройстве.</p><textarea class="field" id="ideaText" rows="4" placeholder="Запиши свою идею..."></textarea><button class="btn primary" id="saveIdea">Сохранить идею</button></article><article class="card"><h3>План проекта</h3><p>Раздел для будущих инструментов планирования.</p><span class="muted">Пока доступна запись идей.</span></article></div></section>
+<section class="page" id="page-gamehub"><div class="eyebrow">Продукт KRAKSOMU</div><h1>🎮 GAMEHUB</h1><p class="muted">Игровое направление: каталог, браузерные мини-игры и инди-разработчики.</p><div class="toolbar"><input class="field" id="gameSearch" placeholder="Поиск по каталогу..." aria-label="Поиск игр"><button class="btn" id="clearSearch">Очистить</button></div><div class="grid" id="gameGrid"></div><div class="notice">Сейчас это демонстрационный каталог интерфейса. Игры, аккаунты и онлайн-сохранения ещё не подключены.</div></section>
+<section class="page" id="page-motion"><div class="eyebrow">Продукт KRAKSOMU</div><h1>🎬 MOTION</h1><p class="muted">Направление для создания и организации видеоконтента.</p><div class="grid"><article class="card"><h3>Идеи для видео</h3><p>Собирай концепции роликов и сценарии.</p><button class="btn" data-go="ideaforge">К идеям</button></article><article class="card"><h3>Медиатека</h3><p>Раздел для будущего хранения материалов.</p></article></div><div class="notice">Видеогенерация пока не подключена.</div></section>
+<section class="page" id="page-nexus"><div class="eyebrow">Продукт KRAKSOMU</div><h1>✦ NEXUS</h1><p class="muted">Концепция интеллектуального помощника внутри экосистемы.</p><div class="notice">Интерфейс NEXUS запланирован. ИИ-модель и серверная часть пока не подключены.</div></section>
+<section class="page" id="page-code"><div class="eyebrow">Продукт KRAKSOMU</div><h1>⌘ CODE</h1><p class="muted">Программирование, инструменты разработчика и учебные материалы.</p><div class="grid"><article class="card"><h3>Мои проекты</h3><p>Раздел для списка проектов.</p></article><article class="card"><h3>Обучение</h3><p>Раздел для заметок и полезных материалов по коду.</p></article></div><div class="notice">Онлайн-редактор и запуск кода пока не подключены.</div></section>
+<section class="page" id="page-favorites"><div class="eyebrow">Личное</div><h1>☆ Избранное</h1><p class="muted">Сохранённые элементы этого браузера.</p><div class="grid" id="favoritesGrid"></div></section>
+<section class="page" id="page-profile"><div class="eyebrow">Личное</div><h1>◉ Профиль</h1><div class="card"><h3>Локальный профиль</h3><p>Это демонстрационная страница. Регистрация и вход пока не подключены.</p><label class="muted" for="nickname">Имя профиля</label><input class="field" id="nickname" placeholder="Введи имя"><button class="btn primary" id="saveNickname">Сохранить имя на этом устройстве</button><p id="nicknameResult" class="muted"></p></div></section>
+<section class="page" id="page-support"><div class="eyebrow">Мы на связи</div><h1>✉ Техподдержка</h1><p class="muted">Сообщи о проблеме или предложи улучшение KRAKSOMU.</p><div class="card"><h3>Электронная почта</h3><p>Нажми кнопку, чтобы написать в почтовом приложении.</p><a class="btn primary" href="mailto:nepro67@gmail.com?subject=KRAKSOMU%20Support" style="text-decoration:none;display:inline-block">Написать в поддержку</a><p class="muted">nepro67@gmail.com</p></div></section>
+<section class="page" id="page-settings"><div class="eyebrow">Настрой платформу</div><h1>⚙ Настройки</h1><div class="card">
+<div class="setting"><div><strong>Компактное меню</strong><small>Уменьшить боковую панель на широком экране</small></div><button class="toggle" id="compactToggle" aria-label="Компактное меню"></button></div>
+<div class="setting"><div><strong>Анимации</strong><small>Плавные переходы интерфейса</small></div><button class="toggle on" id="motionToggle" aria-label="Анимации"></button></div>
+<div class="setting"><div><strong>Подтверждение действий</strong><small>Показывать сообщение после сохранения</small></div><button class="toggle on" id="confirmToggle" aria-label="Подтверждение действий"></button></div>
+<div class="setting"><div><strong>Цветовая тема</strong><small>Фирменные цвета KRAKSOMU</small></div><span class="muted">Чёрный · Фиолетовый · Серебро</span></div>
+<button class="btn" id="resetSettings" style="margin-top:16px">Сбросить настройки</button></div></section>
+<div class="footer">KRAKSOMU © 2026 · Демоверсия интерфейса</div>
+</main></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
-"use strict";
-
-const sidebar=document.getElementById("sidebar");
-const overlay=document.getElementById("overlay");
-const menuBtn=document.getElementById("menuBtn");
-
-function isMobile(){return window.innerWidth<=760}
-
-function closeMobile(){
- sidebar.classList.remove("open");
- overlay.classList.remove("show");
- menuBtn.setAttribute("aria-expanded","false");
-}
-
-function toggleMenu(){
- if(isMobile()){
-  const opened=sidebar.classList.toggle("open");
-  overlay.classList.toggle("show",opened);
-  menuBtn.setAttribute("aria-expanded",String(opened));
- }else{
-  sidebar.classList.toggle("collapsed");
-  save("krak_compact",sidebar.classList.contains("collapsed"));
- }
-}
-
-menuBtn.addEventListener("click",toggleMenu);
-overlay.addEventListener("click",closeMobile);
-
-function save(key,value){
- try{localStorage.setItem(key,String(value));}catch(e){}
-}
-function get(key){
- try{return localStorage.getItem(key);}catch(e){return null;}
-}
-
-function showPage(id,updateHash){
- const target=document.getElementById(id);
- if(!target||!target.classList.contains("page"))id="home";
-
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.toggle("active",page.id===id);
- });
-
- document.querySelectorAll("[data-page]").forEach(button=>{
-  button.classList.toggle("active",button.dataset.page===id);
- });
-
- if(updateHash!==false && location.hash!=="#"+id){
-  history.pushState({page:id},"","#"+id);
- }
-
- closeMobile();
- window.scrollTo({top:0,behavior:get("krak_motion")==="false"?"auto":"smooth"});
-
- if(get("krak_confirm")==="true"){
-  const title=document.querySelector("#"+id+" h1");
-  alert("Открыт раздел: "+(title?title.textContent:id));
- }
-}
-
-function openFromHash(){
- const id=decodeURIComponent(location.hash.slice(1))||"home";
- showPage(id,false);
-}
-
-document.querySelectorAll("[data-page]").forEach(button=>{
- button.addEventListener("click",()=>showPage(button.dataset.page,true));
-});
-
-document.querySelectorAll("[data-go]").forEach(button=>{
- button.addEventListener("click",()=>showPage(button.dataset.go,true));
-});
-
-document.querySelectorAll(".brand").forEach(link=>{
- link.addEventListener("click",event=>{
-  event.preventDefault();
-  showPage("home",true);
- });
-});
-
-window.addEventListener("popstate",openFromHash);
-window.addEventListener("hashchange",openFromHash);
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeMobile();
-});
-
-let startX=0,startY=0;
-
-document.addEventListener("touchstart",event=>{
- startX=event.changedTouches[0].screenX;
- startY=event.changedTouches[0].screenY;
-},{passive:true});
-
-document.addEventListener("touchend",event=>{
- const dx=event.changedTouches[0].screenX-startX;
- const dy=event.changedTouches[0].screenY-startY;
-
- if(Math.abs(dx)<70||Math.abs(dy)>80)return;
-
- if(isMobile()&&startX<35&&dx>0){
-  sidebar.classList.add("open");
-  overlay.classList.add("show");
-  menuBtn.setAttribute("aria-expanded","true");
- }else if(isMobile()&&sidebar.classList.contains("open")&&dx<0){
-  closeMobile();
- }
-},{passive:true});
-
-function filterCards(selector,query){
- document.querySelectorAll(selector+" [data-search]").forEach(card=>{
-  card.hidden=!card.dataset.search.toLowerCase().includes(query.toLowerCase());
- });
-}
-
-const gameSearch=document.getElementById("gameSearch");
-gameSearch.addEventListener("input",event=>{
- filterCards("#gameList",event.target.value);
-});
-
-const compact=document.getElementById("compactToggle");
-const motion=document.getElementById("motionToggle");
-const confirmBox=document.getElementById("confirmToggle");
-
-compact.checked=get("krak_compact")==="true";
-if(compact.checked&&!isMobile())sidebar.classList.add("collapsed");
-
-compact.addEventListener("change",()=>{
- if(!isMobile())sidebar.classList.toggle("collapsed",compact.checked);
- save("krak_compact",compact.checked);
-});
-
-motion.checked=get("krak_motion")!=="false";
-motion.addEventListener("change",()=>{
- save("krak_motion",motion.checked);
- document.documentElement.style.scrollBehavior=motion.checked?"smooth":"auto";
-});
-
-confirmBox.checked=get("krak_confirm")==="true";
-confirmBox.addEventListener("change",()=>{
- save("krak_confirm",confirmBox.checked);
-});
-
-document.getElementById("languageSel
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const sidebar=$('#sidebar'), overlay=$('#overlay'), menuBtn=$('#menuBtn'), toastBox=$('#toast');
+let toastTimer;
+function toast(message){if(!JSON.parse(localStorage.getItem('kraksomu_settings')||'{}').confirm===false){} toastBox.textContent=message;toastBox.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastBox.classList.remove('show'),2200);}
+function closeMenu(){sidebar.classList.remove('open');overlay.classList.remove('show');menuBtn.setAttribute('aria-expanded','false')}
+function toggleMenu(){const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);overlay.classList.toggle('show',open);menuBtn.setAttribute('aria-expanded',String(open))}
+menuBtn.addEventListener('click',toggleMenu);overlay.addEventListener('click',closeMenu);
+function showPage(name){const target=$('#page-'+name);if(!target)return;$$('.page').forEach(p=>p.classList.remove('active'));target.classList.add('active');$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));closeMenu();window.scrollTo({top:0,behavior:document.body.classList.contains('no-motion')?'auto':'smooth'});}
+document.addEventListener('click',e=>{const nav=e.target.closest('[data-page]');if(nav){showPage(nav.dataset.page);return}const go=e.target.closest('[data-go]');if(go)showPage(go.dataset.go)});
+const products=[['ideaforge','💡','IDEAFORGE','Идеи, заметки и проекты'],['gamehub','🎮','GAMEHUB','Игровой каталог и мини-игры'],['motion','🎬','MOTION','Видеотворчество'],['nexus','✦','NEXUS','Интеллектуальный помощник'],['code','⌘','CODE','Программирование']];
+$('#productGrid').innerHTML=products.map(p=>`<article class="card"><div class="card-icon">${p[1]}</div><h3>${p[2]}</h3><p>${p[3]}</p><button class="btn" data-go="${p[0]}">Открыть</button></article>`).join('');
+const games=[['Pixel Quest','🟪','Приключение'],['Block World','🧱','Песочница'],['Neon Racer','🏎️','Гонки'],['Brain Arena','🧠','Головоломка'],['Mini Arcade','🕹️','Аркада'],['Indie Corner','🌟','Инди-разработка']];
+function renderGames(filter=''){const list=games.filter(g=>g[0].toLowerCase().includes(filter.toLowerCase())||g[2].toLowerCase().includes(filter.toLowerCase()));$('#gameGrid').innerHTML=list.length?list.map(g=>`<article class="card"><div class="card-icon">${g[1]}</div><h3>${g[0]}</h3><p>${g[2]}</p><button class="btn save-fav" data-title="${g[0]}">☆ В избранное</button></article>`).join(''):'<p class="muted">Ничего не найдено.</p>';}
+renderGames();$('#gameSearch').addEventListener('input',e=>renderGames(e.target.value));$('#clearSearch').addEventListener('click',()=>{$('#gameSearch').value='';renderGames()});
+function getFavs(){try{return JSON.parse(localStorage.getItem('kraksomu_favs')||'[]')}catch(e){return []}}
+function renderFavs(){const favs=getFavs();$('#favoritesGrid').innerHTML=favs.length?favs.map(name=>`<article class="card"><h3>🎮 ${name}</h3><button class="btn remove-fav" data-title="${name}">Убрать</button></article>`).join(''):'<p class="muted">Пока ничего не сохранено. Добавь игру в избранное в GAMEHUB.</p>'}
+document.addEventListener('click',e=>{const save=e.target.closest('.save-fav');if(save){const name=save.dataset.title;const favs=getFavs();if(!favs.includes(name)){favs.push(name);localStorage.setItem('kraksomu_favs',JSON.stringify(favs));toast('Добавлено в избранное');}else toast('Уже в избранном');renderFavs()}const rem=e.target.closest('.remove-fav');if(rem){localStorage.setItem('kraksomu_favs',JSON.stringify(getFavs().filter(x=>x!==rem.dataset.title)));renderFavs();toast('Удалено из избранного')}});
+$('#saveIdea').addEventListener('click',()=>{localStorage.setItem('kraksomu_idea',$('#ideaText').value);toast('Идея сохранена на устройстве')});
+$('#ideaText').value=localStorage.getItem('kraksomu_idea')||'';
+$('#saveNickname').addEventListener('click',()=>{const v=$('#nickname').value.trim();if(!v){toast('Сначала введи имя');return}localStorage.setItem('kraksomu_nickname',v);$('#nicknameResult').textContent='Сохранено: '+v;toast('Имя сохранено')});
+$('#nickname').value=localStorage.getItem('kraksomu_nickname')||'';
+const defaults={compact:false,motion:true,confirm:true};
+function settings(){try{return {...defaults,...JSON.parse(localStorage.getItem('kraksomu_settings')||'{}')}}catch(e){return {...defaults}}}
+function saveSettings(s){localStorage.setItem('kraksomu_settings',JSON.stringify(s));applySettings()}
+function applySettings(){const s=settings();document.body.classList.toggle('compact',s.compact&&innerWidth>760);document.body.classList.toggle('no-motion',!s.motion);[['compactToggle','compact'],['motionToggle','motion'],['confirmToggle','confirm']].forEach(([id,key])=>{$('#'+id).classList.toggle('on',!!s[key])})}
+[['compactToggle','compact'],['motionToggle','motion'],['confirmToggle','confirm']].forEach(([id,key])=>$('#'+id).addEventListener('click',()=>{const s=settin
