@@ -217,6 +217,274 @@ function render(){
 }
 function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2300)}
 function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;safeWrite("kraksomu-last-world",p.id);location.href=p.url}
-cards.addEventListener("click",e=>{
- const star=e.target.closest("[data-star]");
- if(star){const id=star.dataset.star;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorit
+cards.addEventListener("click",e=>{cards.addEventListener("click", e => {
+  const star = e.target.closest("[data-star]");
+  if (star) {
+    const id = star.dataset.star;
+    favorites = favorites.includes(id)
+      ? favorites.filter(x => x !== id)
+      : [...favorites, id];
+
+    safeWrite("kraksomu-favs", favorites);
+    render();
+    toast("Избранное обновлено");
+    return;
+  }
+
+  const open = e.target.closest("[data-open]");
+  if (open) openProduct(open.dataset.open);
+});
+
+search.addEventListener("input", render);
+
+function setMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  $("menuBtn").setAttribute("aria-expanded", String(open));
+  $("drawer").setAttribute("aria-hidden", String(!open));
+}
+
+$("menuBtn").addEventListener("click", () => {
+  setMenu(!document.body.classList.contains("menu-open"));
+});
+$("closeMenu").addEventListener("click", () => setMenu(false));
+$("backdrop").addEventListener("click", () => setMenu(false));
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    filter = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b =>
+      b.classList.toggle("active", b === btn)
+    );
+    render();
+    setMenu(false);
+    $("cards").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+const defaultSettings = {
+  theme: "light",
+  accent: "mint",
+  font: "1",
+  motion: "on",
+  density: "normal"
+};
+
+let settings = {
+  ...defaultSettings,
+  ...safeRead("kraksomu-settings", {})
+};
+
+const palettes = {
+  mint: ["#4dbba8", "#4b9fe8"],
+  ocean: ["#3988bd", "#64b5d5"],
+  sunset: ["#e58b78", "#e8b84f"],
+  green: ["#4aab78", "#8abf72"]
+};
+
+function applySettings() {
+  const dark = settings.theme === "dark" ||
+    (settings.theme === "system" &&
+     window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  document.body.classList.toggle("dark", dark);
+  document.body.classList.toggle("calm", settings.motion === "off");
+  document.body.classList.toggle("compact", settings.density === "compact");
+
+  document.documentElement.style.setProperty(
+    "--font-scale", settings.font
+  );
+
+  const colors = palettes[settings.accent] || palettes.mint;
+  document.documentElement.style.setProperty("--mint", colors[0]);
+  document.documentElement.style.setProperty("--blue", colors[1]);
+
+  $("themeSelect").value = settings.theme;
+  $("accentSelect").value = settings.accent;
+  $("fontSizeSelect").value = settings.font;
+  $("motionSelect").value = settings.motion;
+  $("densitySelect").value = settings.density;
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute("content", dark ? "#18232d" : "#f4f7fb");
+}
+
+function saveSettings() {
+  safeWrite("kraksomu-settings", settings);
+  applySettings();
+}
+
+function openSettings() {
+  $("settingsModal").classList.add("show");
+  setMenu(false);
+}
+
+function closeSettings() {
+  $("settingsModal").classList.remove("show");
+}
+
+$("settingsBtn").addEventListener("click", openSettings);
+$("drawerSettings").addEventListener("click", openSettings);
+$("closeSettings").addEventListener("click", closeSettings);
+
+$("settingsModal").addEventListener("click", e => {
+  if (e.target === $("settingsModal")) closeSettings();
+});
+
+$("themeSelect").addEventListener("change", e => {
+  settings.theme = e.target.value;
+  saveSettings();
+});
+
+$("accentSelect").addEventListener("change", e => {
+  settings.accent = e.target.value;
+  saveSettings();
+});
+
+$("fontSizeSelect").addEventListener("change", e => {
+  settings.font = e.target.value;
+  saveSettings();
+});
+
+$("motionSelect").addEventListener("change", e => {
+  settings.motion = e.target.value;
+  saveSettings();
+});
+
+$("densitySelect").addEventListener("change", e => {
+  settings.density = e.target.value;
+  saveSettings();
+});
+
+$("resetSettings").addEventListener("click", () => {
+  settings = { ...defaultSettings };
+  saveSettings();
+  toast("Настройки сброшены");
+});
+
+$("clearFavorites").addEventListener("click", () => {
+  favorites = [];
+  safeWrite("kraksomu-favs", favorites);
+  render();
+  toast("Избранное очищено");
+});
+
+$("randomBtn").addEventListener("click", () => {
+  const available = products.filter(p => p.id !== safeRead("kraksomu-last-world", ""));
+  const pool = available.length ? available : products;
+  const choice = pool[Math.floor(Math.random() * pool.length)];
+  openProduct(choice.id);
+});
+
+$("ideasBtn").addEventListener("click", () => {
+  $("ideaPanel").scrollIntoView({ behavior: "smooth" });
+  $("ideaTopic").focus();
+});
+
+const ideas = [
+  "Создай необычную игру с собственной системой уровней.",
+  "Разработай приложение, объединяющее полезные инструменты.",
+  "Придумай цифровой мир с секретами и достижениями.",
+  "Создай интерактивную карту с интересными заданиями.",
+  "Разработай помощника для начинающих программистов."
+];
+
+function generateIdea() {
+  const topic = $("ideaTopic").value.trim();
+  const idea = ideas[Math.floor(Math.random() * ideas.length)];
+
+  $("ideaResult").textContent =
+    (topic ? "Тема: " + topic + ". " : "") + idea;
+}
+
+$("generateBtn").addEventListener("click", generateIdea);
+
+$("copyIdea").addEventListener("click", async () => {
+  const text = $("ideaResult").textContent;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Идея скопирована");
+  } catch {
+    toast("Копирование недоступно в этом браузере");
+  }
+});
+
+$("saveProfile").addEventListener("click", () => {
+  const name = $("profileName").value.trim();
+
+  if (!name) {
+    toast("Введи имя");
+    return;
+  }
+
+  safeWrite("kraksomu-profile", name);
+  updateProfile();
+  toast("Профиль сохранён");
+});
+
+function updateProfile() {
+  const name = safeRead("kraksomu-profile", "");
+  $("profileName").value = name;
+  $("profileGreeting").textContent =
+    name ? "Привет, " + name + "!" : "Привет, исследователь!";
+  $("avatar").textContent = name ? name[0].toUpperCase() : "K";
+}
+
+$("lastWorldBtn").addEventListener("click", () => {
+  const id = safeRead("kraksomu-last-world", "");
+  if (products.some(p => p.id === id)) openProduct(id);
+  else toast("Ты ещё не открывал миры");
+});
+
+$("favoritesBtn").addEventListener("click", () => {
+  filter = "favorites";
+  document.querySelectorAll("[data-filter]").forEach(btn =>
+    btn.classList.toggle("active", btn.dataset.filter === "favorites")
+  );
+  render();
+  $("cards").scrollIntoView({ behavior: "smooth" });
+});
+
+$("launcherBtn").addEventListener("click", () => {
+  filter = "all";
+  search.value = "";
+  render();
+  $("cards").scrollIntoView({ behavior: "smooth" });
+});
+
+$("kmailInfo").addEventListener("click", () => {
+  toast("KMAIL пока находится в разработке");
+});
+
+$("supportBtn").addEventListener("click", () => {
+  location.href = "mailto:nepro67@gmail.com";
+});
+
+$("profileBtn").addEventListener("click", () => {
+  setMenu(false);
+  $("profilePanel").scrollIntoView({ behavior: "smooth" });
+});
+
+$("updatesBtn").addEventListener("click", () => {
+  setMenu(false);
+  $("updatesPanel").scrollIntoView({ behavior: "smooth" });
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    setMenu(false);
+    closeSettings();
+  }
+});
+
+window.matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change", () => {
+    if (settings.theme === "system") applySettings();
+  });
+
+applySettings();
+updateProfile();
+render();
+</script>
+</body>
+</html>
