@@ -1,490 +1,791 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f7fb">
-<meta name="description" content="KRAKSOMU — единое цифровое пространство для идей, игр и инструментов.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f8fc">
 <title>KRAKSOMU — Digital Universe</title>
+
 <style>
-:root{--bg:#f4f7fb;--surface:#fff;--surface2:#edf3f8;--ink:#172536;--muted:#68798b;--line:#dce5ee;--blue:#4c9fe8;--mint:#4dbfa8;--coral:#f28b78;--yellow:#e8b84f;--shadow:0 14px 40px rgba(41,68,94,.09);--radius:24px;--font-scale:1}
+:root{
+--bg:#f4f8fc;
+--surface:#fff;
+--surface2:#edf3f8;
+--text:#192b3c;
+--muted:#718397;
+--border:#dce6ef;
+--blue:#5c9ee8;
+--mint:#63c9ae;
+--orange:#f5a66f;
+--shadow:0 12px 35px rgba(42,76,105,.09)
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#e5f4f4 0,transparent 34%),radial-gradient(ellipse at 92% 12%,#eaf0ff 0,transparent 30%),var(--bg);color:var(--ink);font:calc(15px * var(--font-scale))/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;transition:background .2s,color .2s}
-body.dark{--bg:#18232d;--surface:#22313d;--surface2:#2b3c49;--ink:#edf4f8;--muted:#aab9c5;--line:#3a4d5b;--shadow:0 14px 40px #08131d66;background:radial-gradient(ellipse at 12% 0%,#28504b 0,transparent 34%),radial-gradient(ellipse at 92% 12%,#29445d 0,transparent 30%),var(--bg)}
-body.dark .hero{background:linear-gradient(115deg,#284b48,#2d4057 58%,#59443e);border-color:#40545e}
-body.dark .hero p,body.dark .eyebrow{color:#d0e3e5}
-body.dark .nav:hover,body.dark .nav.active{background:#344d59;color:#fff}
-body.dark .sidebar-note{background:#30434d;color:#d2e0e8}
-body.dark .result{background:#2b4147;border-color:#3d5b5c;color:#d7e9e6}
-body.dark .search,body.dark .pill,body.dark .iconbtn,body.dark .secondary{background:#263743;color:var(--ink);border-color:var(--line)}
-body.dark .empty{background:#22313d}
-button,input,select{font:inherit}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:.2s
+}
+body.dark{
+--bg:#151c25;
+--surface:#202b37;
+--surface2:#293746;
+--text:#edf4fa;
+--muted:#a3b3c3;
+--border:#354657;
+--shadow:0 12px 35px #0003
+}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #65bcae;outline-offset:3px}
-.shell{max-width:1180px;margin:auto;padding:22px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em;flex:1}
-.mark{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#67c9b7,#4b9fe8);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 8px 18px #68bdb54d}
-.top-actions{display:flex;gap:9px;align-items:center}
-.pill,.iconbtn{border:1px solid var(--line);background:#ffffffc9;color:var(--ink);border-radius:999px;padding:9px 14px}
-.iconbtn{width:44px;height:44px;padding:0;border-radius:14px;font-size:20px}
-.hero{padding:clamp(25px,4.5vw,48px);border-radius:30px;background:linear-gradient(115deg,#e4f5f1 0%,#edf4ff 56%,#fff1e9 100%);border:1px solid white;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #77bdb44a;border-radius:50%;right:-50px;top:-90px;box-shadow:0 0 0 22px #ffffff22,0 0 0 48px #ffffff22;pointer-events:none}
-.eyebrow{color:#438d87;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{font-size:clamp(31px,6vw,54px);line-height:1.05;letter-spacing:-.045em;margin:12px 0;max-width:650px}
-.hero p{color:#617487;max-width:560px;margin:0 0 22px}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.primary,.secondary{border:0;border-radius:13px;padding:11px 16px;font-weight:750}
-.primary{background:linear-gradient(110deg,#4dbba8,#4b9fe8);color:white;box-shadow:0 8px 18px #58b8b04a}
-.secondary{background:#ffffffc9;color:#36556a;border:1px solid #d8e7ec}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 14px}
-h2{font-size:21px;margin:0;letter-spacing:-.025em}
-.sub{font-size:13px;color:var(--muted);margin-top:3px}
-.search{display:flex;align-items:center;gap:9px;background:white;border:1px solid var(--line);border-radius:13px;padding:0 12px;min-width:min(100%,230px)}
-.search input{border:0;outline:0;background:transparent;padding:11px 0;width:100%;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:23px;padding:20px;box-shadow:0 7px 22px #34516b0a;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--tone)}
-.cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.symbol{width:42px;height:42px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:21px}
-.star{border:0;background:transparent;color:#a5b1bc;font-size:20px;padding:3px}
-.star.on{color:#e6ae3e}
-.card h3{margin:13px 0 4px;font-size:18px}
-.card p{margin:0;color:var(--muted);font-size:13px;min-height:40px}
-.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.tag{font-size:11px;font-weight:750;color:var(--tone);background:var(--tint);padding:5px 9px;border-radius:99px}
-.open{border:0;background:transparent;color:#367e88;font-weight:800}
-.panel{margin-top:18px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.panel h2{margin-bottom:8px}
-.idea-row{display:flex;gap:9px;margin-top:13px}
-.idea-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline-color:#79c7bb;background:var(--surface);color:var(--ink)}
-.result{margin-top:12px;background:#f1f7f7;border:1px solid #dfefec;border-radius:14px;padding:13px;color:#3e5d65;min-height:48px;overflow-wrap:anywhere}
-.footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#20384a;color:white;padding:10px 15px;border-radius:99px;transition:.2s;z-index:30;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.drawer-backdrop{position:fixed;inset:0;background:#10203066;z-index:10;opacity:0;pointer-events:none;transition:.2s}
-.drawer{position:fixed;z-index:11;left:0;top:0;bottom:0;width:min(310px,86vw);background:var(--surface);padding:20px;box-shadow:var(--shadow);transform:translateX(-105%);transition:transform .22s;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
-.menu-open .drawer{transform:translateX(0)}
-.menu-open .drawer-backdrop{opacity:1;pointer-events:auto}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-weight:850;letter-spacing:.08em}
-.navlabel{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.13em;padding:8px 10px}
-.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:13px;text-align:left;text-decoration:none}
-.nav:hover,.nav.active{background:#eaf4f7;color:#1d5364}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 14%,transparent);flex:none}
-.sidebar-note{margin-top:10px;padding:12px;border-radius:13px;background:#edf4f5;color:#526c78;font-size:12px}
-.modal-wrap{position:fixed;inset:0;background:#10203070;z-index:15;display:none;place-items:center;padding:16px}
-.modal-wrap.show{display:grid}
-.modal{width:min(480px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.setting{padding:13px 0;border-bottom:1px solid var(--line)}
-.setting:last-child{border:0}
-.setting strong{display:block}
-.setting small{color:var(--muted)}
-.setting select{margin-top:8px;width:100%;padding:10px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.setting-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.danger{background:#fff0ed;color:#a74d3e;border:1px solid #f3c8bf;border-radius:12px;padding:10px 13px;font-weight:700}
-body.calm *{animation:none!important;transition:none!important}
-body.compact .card{padding:13px}
-body.compact .grid{gap:9px}
-.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.info-tile{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
-.info-tile strong{display:block;font-size:13px}
-.info-tile span{font-size:12px;color:var(--muted)}
-.profile-row{display:flex;align-items:center;gap:13px;margin-top:12px}
-.avatar{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#72cbb7,#78aee8);display:grid;place-items:center;color:white;font-weight:850;font-size:20px;flex:none}
-.profile-input{width:100%;max-width:300px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
-a{color:#367e88}
-@media(max-width:760px){.shell{padding:13px}.grid{grid-template-columns:1fr}.top{margin-bottom:14px}.section-head{align-items:stretch;flex-direction:column}.search{width:100%}.hero{border-radius:22px}.pill{font-size:11px;padding:8px 10px}.info-grid{grid-template-columns:1fr}.idea-row{flex-wrap:wrap}.idea-row input{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+header{
+height:70px;
+display:flex;
+align-items:center;
+gap:14px;
+padding:0 18px;
+background:var(--surface);
+border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:5
+}
+.menu-button,.icon-button{
+border:0;
+background:var(--surface2);
+color:var(--text);
+border-radius:13px
+}
+.menu-button{width:44px;height:44px;font-size:23px}
+.icon-button{width:42px;height:42px;font-size:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}
+.brand small{
+display:block;
+color:var(--muted);
+font-size:10px;
+letter-spacing:2px
+}
+.logo{
+width:39px;
+height:39px;
+border-radius:13px;
+background:linear-gradient(135deg,#8bd9c8,#7eb8ef);
+display:grid;
+place-items:center;
+color:#17364a;
+font-size:22px;
+font-weight:900
+}
+.header-right{margin-left:auto;display:flex;gap:8px}
+main{max-width:1100px;margin:auto;padding:25px 17px 60px}
+.hero{
+padding:30px 25px;
+border-radius:25px;
+background:linear-gradient(120deg,#dff5ef,#e4f0ff 55%,#fff0df);
+color:#20394c
+}
+body.dark .hero{
+background:linear-gradient(120deg,#294b4a,#29435b 60%,#514338);
+color:#f3f8fb
+}
+.hero h1{font-size:clamp(29px,6vw,46px);margin:0 0 12px}
+.hero p{max-width:600px;line-height:1.6}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary,.secondary{
+border:0;
+border-radius:13px;
+padding:12px 17px;
+font-weight:700
+}
+.primary{background:#2d91a3;color:white}
+.secondary{background:#ffffffb8;color:#20394c}
+.search{
+width:100%;
+margin-top:22px;
+padding:15px 17px;
+border-radius:15px;
+border:1px solid var(--border);
+background:var(--surface);
+color:var(--text);
+outline:none
+}
+.search:focus{border-color:var(--blue)}
+.section-title{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin:30px 0 15px
+}
+.section-title h2{font-size:21px;margin:0}
+.section-title span{color:var(--muted);font-size:12px}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px
+}
+.card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:20px;
+padding:18px;
+box-shadow:var(--shadow);
+transition:.2s;
+min-height:180px
+}
+.card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.card-top,.card-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+.card-icon{
+width:48px;
+height:48px;
+border-radius:15px;
+display:grid;
+place-items:center;
+font-size:24px
+}
+.mint{background:#dff6ed}
+.blue{background:#e2efff}
+.orange{background:#fff0e3}
+.yellow{background:#fff6d9}
+.card h3{margin:15px 0 7px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.card-bottom{margin-top:17px}
+.open-link{
+color:var(--blue);
+font-weight:700;
+text-decoration:none;
+font-size:13px
+}
+.star{
+border:0;
+background:var(--surface2);
+color:var(--muted);
+border-radius:10px;
+width:36px;
+height:34px;
+font-size:19px
+}
+.star.active{color:#e6ad30}
+.quick-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
+.quick{
+border:1px solid var(--border);
+background:var(--surface);
+color:var(--text);
+border-radius:15px;
+padding:15px;
+text-align:left
+}
+.quick strong{display:block;margin-bottom:5px}
+.quick small{color:var(--muted)}
+.panel{
+display:none;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:18px;
+padding:18px;
+margin-top:18px
+}
+.panel.show{display:block}
+.panel h3{margin-top:0}
+.setting-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid var(--border)
+}
+.setting-row:last-child{border:0}
+.setting-row select{
+max-width:155px;
+padding:9px;
+border-radius:10px;
+border:1px solid var(--border);
+background:var(--surface2);
+color:var(--text)
+}
+.notice,.empty{color:var(--muted);font-size:12px;line-height:1.5}
+.empty{text-align:center;padding:20px;grid-column:1/-1}
+.drawer-bg{
+position:fixed;
+inset:0;
+background:#0007;
+z-index:9;
+display:none
+}
+.drawer-bg.show{display:block}
+.drawer{
+position:fixed;
+top:0;
+left:0;
+bottom:0;
+width:min(310px,85vw);
+background:var(--surface);
+z-index:10;
+padding:20px;
+transform:translateX(-105%);
+transition:.25s;
+overflow:auto;
+border-right:1px solid var(--border)
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:22px
+}
+.drawer h4{
+color:var(--muted);
+font-size:11px;
+letter-spacing:1.5px;
+margin:20px 0 9px
+}
+.nav-link{
+display:block;
+padding:12px 13px;
+margin:5px 0;
+border-radius:12px;
+text-decoration:none;
+color:var(--text);
+background:var(--surface2);
+font-size:14px
+}
+.nav-link:hover{border-color:var(--blue)}
+.panel textarea{
+width:100%;
+min-height:130px;
+padding:12px;
+border-radius:12px;
+border:1px solid var(--border);
+background:var(--surface2);
+color:var(--text);
+resize:vertical
+}
+.panel input{
+width:100%;
+padding:12px;
+border:1px solid var(--border);
+border-radius:12px;
+background:var(--surface2);
+color:var(--text)
+}
+.large-text{font-size:18px}
+.compact .card{padding:12px;min-height:150px}
+.no-motion *{transition:none!important;animation:none!important}
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:25px
+}
+#toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translate(-50%,20px);
+background:#243d4e;
+color:white;
+padding:12px 18px;
+border-radius:12px;
+opacity:0;
+pointer-events:none;
+transition:.2s;
+z-index:20;
+font-size:13px
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){
+header{padding:0 12px}
+main{padding:18px 12px 45px}
+.hero{padding:25px 19px}
+.quick-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body>
-<div class="shell">
-<header class="top">
- <button class="iconbtn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
- <div class="brand"><div class="mark" aria-hidden="true">K</div><span>KRAKSOMU</span></div>
- <div class="top-actions"><span class="pill">DIGITAL UNIVERSE</span><button class="iconbtn" id="settingsBtn" title="Настройки" aria-label="Настройки">⚙</button></div>
-</header>
-<div class="layout"><main>
-<section class="hero">
- <div class="eyebrow">ONE UNIVERSE · MANY POSSIBILITIES</div>
- <h1>Технологии.<br>Творчество. Твой мир.</h1>
- <p>KRAKSOMU объединяет идеи, игры и инструменты в одном удобном пространстве.</p>
- <div class="actions"><button class="primary" id="randomBtn">✦ Открыть случайный мир</button><button class="secondary" id="ideasBtn">Создать идею</button></div>
-</section>
-<div class="section-head"><div><h2>Исследуй миры</h2><div class="sub" id="count">Выбери направление</div></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти раздел..." aria-label="Поиск разделов"></label></div>
-<section class="grid" id="cards" aria-live="polite"></section>
 
-<section class="panel" id="quickPanel">
- <h2>Быстрый доступ</h2><div class="sub">Вернись к последнему открытому миру или покажи избранное.</div>
- <div class="actions" style="margin-top:13px"><button class="secondary" id="lastWorldBtn">Последний мир</button><button class="secondary" id="favoritesBtn">Избранное ★</button><button class="secondary" id="launcherBtn">Панель запуска</button></div>
+<body>
+
+<header>
+<button class="menu-button" id="menuOpen">☰</button>
+<div class="brand">
+<div class="logo">K</div>
+<div>KRAKSOMU<small>DIGITAL UNIVERSE</small></div>
+</div>
+<div class="header-right">
+<button class="icon-button" id="themeButton">☾</button>
+<button class="icon-button" id="settingsButton">⚙</button>
+</div>
+</header>
+
+<div class="drawer-bg" id="drawerBg"></div>
+
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<div class="brand"><div class="logo">K</div>KRAKSOMU</div>
+<button class="icon-button" id="menuClose">✕</button>
+</div>
+
+<h4>ПЛАТФОРМА</h4>
+<a class="nav-link" href="#home">🏠 Главная</a>
+<a class="nav-link" href="#products">🌐 Все продукты</a>
+<a class="nav-link" href="#favorites">⭐ Избранное</a>
+
+<h4>МИРЫ KRAKSOMU</h4>
+<a class="nav-link" href="./ideaforge/">💡 IDEAFORGE</a>
+<a class="nav-link" href="./gamehub/">🎮 GAMEHUB</a>
+<a class="nav-link" href="./motion/">🎬 MOTION</a>
+<a class="nav-link" href="./nexus/">🤖 NEXUS</a>
+<a class="nav-link" href="./code/">💻 CODE</a>
+
+<h4>ИНСТРУМЕНТЫ</h4>
+<a class="nav-link" href="#notes" data-panel="notes">📝 Мои заметки</a>
+<a class="nav-link" href="#daily" data-panel="daily">🎯 Задача дня</a>
+<a class="nav-link" href="#settings" data-panel="settings">⚙ Настройки</a>
+<a class="nav-link" href="#support" data-panel="support">✉ Поддержка</a>
+</aside>
+
+<main id="home">
+
+<section class="hero">
+<h1>Добро пожаловать<br>в KRAKSOMU.</h1>
+<p>Единое цифровое пространство, где встречаются технологии, игры, творчество и новые идеи.</p>
+<div class="hero-actions">
+<button class="primary" id="exploreButton">Исследовать платформу →</button>
+<button class="secondary" id="randomButton">🎲 Случайный мир</button>
+</div>
+</section>
+
+<input class="search" id="searchInput" placeholder="🔎 Найти продукт KRAKSOMU..." autocomplete="off">
+
+<section id="products">
+<div class="section-title">
+<h2>Миры KRAKSOMU</h2>
+<span>Твоя цифровая вселенная</span>
+</div>
+
+<div class="cards" id="cards">
+
+<article class="card" data-name="ideaforge идеи творчество проекты">
+<div class="card-top">
+<div class="card-icon mint">💡</div>
+<button class="star" data-star="ideaforge">☆</button>
+</div>
+<h3>IDEAFORGE</h3>
+<p>Пространство для идей, проектов и новых концепций.</p>
+<div class="card-bottom"><a class="open-link" href="./ideaforge/">Открыть мир →</a></div>
+</article>
+
+<article class="card" data-name="gamehub игры игровой каталог">
+<div class="card-top">
+<div class="card-icon blue">🎮</div>
+<button class="star" data-star="gamehub">☆</button>
+</div>
+<h3>GAMEHUB</h3>
+<p>Игровая платформа, каталог и оригинальные игры KRAKSOMU.</p>
+<div class="card-bottom"><a class="open-link" href="./gamehub/">Открыть мир →</a></div>
+</article>
+
+<article class="card" data-name="motion видео анимация">
+<div class="card-top">
+<div class="card-icon orange">🎬</div>
+<button class="star" data-star="motion">☆</button>
+</div>
+<h3>MOTION</h3>
+<p>Мир видео, анимации и визуального творчества.</p>
+<div class="card-bottom"><a class="open-link" href="./motion/">Открыть мир →</a></div>
+</article>
+
+<article class="card" data-name="nexus помощник инструменты">
+<div class="card-top">
+<div class="card-icon yellow">🤖</div>
+<button class="star" data-star="nexus">☆</button>
+</div>
+<h3>NEXUS</h3>
+<p>Инструменты, помощники и полезные цифровые функции.</p>
+<div class="card-bottom"><a class="open-link" href="./nexus/">Открыть мир →</a></div>
+</article>
+
+<article class="card" data-name="code программирование разработка">
+<div class="card-top">
+<div class="card-icon mint">💻</div>
+<button class="star" data-star="code">☆</button>
+</div>
+<h3>CODE</h3>
+<p>Территория программирования, разработки и экспериментов.</p>
+<div class="card-bottom"><a class="open-link" href="./code/">Открыть мир →</a></div>
+</article>
+
+</div>
+</section>
+
+<section id="favorites">
+<div class="section-title"><h2>Избранное ⭐</h2></div>
+<div id="favoriteList" class="cards"></div>
+</section>
+
+<section>
+<div class="section-title"><h2>Быстрый доступ</h2></div>
+<div class="quick-grid">
+<button class="quick" id="ideaButton"><strong>💡 Генератор идей</strong><small>Получить идею проекта</small></button>
+<button class="quick" id="randomQuick"><strong>🎲 Случайный мир</strong><small>Открыть продукт</small></button>
+<button class="quick" id="notesQuick"><strong>📝 Мои заметки</strong><small>Записать свои идеи</small></button>
+<button class="quick" id="dailyQuick"><strong>🎯 Задача дня</strong><small>Получить небольшую задачу</small></button>
+</div>
 </section>
 
 <section class="panel" id="ideaPanel">
- <h2>IDEAFORGE — мастерская идей</h2><div class="sub">Сгенерируй случайную отправную точку для нового проекта.</div>
- <div class="idea-row"><input id="ideaTopic" maxlength="100" placeholder="Например: игра, приложение, робот..." aria-label="Тема идеи"><button class="primary" id="generateBtn">Создать</button></div>
- <div class="result" id="ideaResult" aria-live="polite">Твоя следующая большая идея может начаться здесь.</div>
- <button class="secondary" id="copyIdea" style="margin-top:10px">Копировать идею</button>
+<h3>💡 Генератор идей</h3>
+<p id="ideaText">Нажми кнопку, чтобы получить идею.</p>
+<button class="primary" id="newIdea">Новая идея</button>
 </section>
 
-<section class="panel" id="profilePanel">
- <h2>Твой профиль KRAKSOMU</h2><div class="sub">Локальный профиль этого браузера. Пока без общей учётной записи.</div>
- <div class="profile-row"><div class="avatar" id="avatar">K</div><div style="min-width:0;flex:1"><strong id="profileGreeting">Привет, исследователь!</strong><div class="sub">Имя отображается только на этом устройстве.</div></div></div>
- <div class="idea-row"><input class="profile-input" id="profileName" maxlength="32" autocomplete="nickname" placeholder="Твоё имя"><button class="primary" id="saveProfile">Сохранить</button></div>
+<section class="panel" id="notes">
+<h3>📝 Мои заметки</h3>
+<p class="notice">Твои записи сохраняются автоматически на этом устройстве.</p>
+<textarea id="notesText" placeholder="Записывай идеи, планы и мысли..."></textarea>
+<p id="notesStatus" class="notice">Готово к записи.</p>
+<button class="secondary" id="clearNotes">Очистить заметки</button>
 </section>
 
-<section class="panel" id="updatesPanel">
- <h2>Центр информации</h2><div class="sub">Состояние сервисов и важные ссылки.</div>
- <div class="info-grid">
-  <div class="info-tile"><strong>KMAIL</strong><span>В разработке · временно Google</span></div>
-  <div class="info-tile"><strong>Поддержка</strong><span>Канал связи KRAKSOMU</span></div>
-  <div class="info-tile"><strong>Профиль</strong><span>Локальный режим · без синхронизации</span></div>
-  <div class="info-tile"><strong>Безопасность</strong><span>Не вводи пароли Google на сторонних страницах</span></div>
- </div>
+<section class="panel" id="daily">
+<h3>🎯 Задача дня</h3>
+<p id="dailyTask"></p>
+<button class="primary" id="newDaily">Другая задача</button>
+<button class="secondary" id="completeDaily">✓ Выполнено</button>
+<p id="dailyStatus" class="notice"></p>
 </section>
-<div class="footer">KRAKSOMU · Создавай своё пространство · © 2026</div>
-</main></div></div>
 
-<div class="drawer-backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Главное меню" aria-hidden="true">
- <div class="drawer-head"><span>☰ МЕНЮ KRAKSOMU</span><button class="iconbtn" id="closeMenu" aria-label="Закрыть меню">×</button></div>
- <div class="navlabel">НАВИГАЦИЯ</div>
- <button class="nav active" data-filter="all"><i class="dot" style="--tone:#4dbfa8"></i>Все миры</button>
- <button class="nav" data-filter="creative"><i class="dot" style="--tone:#e8b84f"></i>Творчество</button>
- <button class="nav" data-filter="games"><i class="dot" style="--tone:#4c9fe8"></i>Игры</button>
- <button class="nav" data-filter="tools"><i class="dot" style="--tone:#f28b78"></i>Инструменты</button>
- <button class="nav" data-filter="favorites"><i class="dot" style="--tone:#e8b84f"></i>Избранное</button>
- <div class="navlabel">СЕРВИСЫ</div>
- <a class="nav" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">✉ Google Почта <span style="margin-left:auto;font-size:11px">↗</span></a>
- <button class="nav" id="kmailInfo">✉ KMAIL <span style="margin-left:auto;font-size:11px">В разработке</span></button>
- <button class="nav" id="supportBtn">◉ Поддержка KRAKSOMU</button>
- <button class="nav" id="profileBtn">◎ Мой профиль</button>
- <button class="nav" id="updatesBtn">▤ Центр информации</button>
- <div style="margin-top:auto"><button class="nav" id="drawerSettings">⚙ Настройки</button><div class="sidebar-note">KRAKSOMU — единая цифровая вселенная. Не сообщай никому пароли и коды подтверждения.</div></div>
-</aside>
+<section class="panel" id="support">
+<h3>✉ Поддержка KRAKSOMU</h3>
+<p>Возник вопрос или проблема? Свяжись с нами.</p>
+<p><strong>nepro67@gmail.com</strong></p>
+<button class="primary" id="copySupport">📋 Скопировать почту</button>
+<button class="secondary" id="emailSupport">Открыть почтовое приложение</button>
+<p class="notice">Если почтовое приложение не настроено, просто скопируй адрес.</p>
+</section>
 
-<div class="modal-wrap" id="settingsModal">
- <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-  <div class="modal-head"><h2 id="settingsTitle">Настройки</h2><button class="iconbtn" id="closeSettings" aria-label="Закрыть">×</button></div>
-  <div class="setting"><strong>Тема оформления</strong><small>Выбери комфортный режим.</small><select id="themeSelect"><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="system">Как на устройстве</option></select></div>
-  <div class="setting"><strong>Цвет акцентов</strong><small>Спокойные оттенки, без фиолетового.</small><select id="accentSelect"><option value="mint">Мятный + голубой</option><option value="ocean">Морской синий</option><option value="sunset">Персиковый + золотой</option><option value="green">Зелёный</option></select></div>
-  <div class="setting"><strong>Размер текста</strong><small>Сделай подписи удобнее для чтения.</small><select id="fontSizeSelect"><option value="1">Обычный</option><option value="1.06">Крупнее</option><option value="1.12">Большой</option></select></div>
-  <div class="setting"><strong>Анимации</strong><small>Отключить движение интерфейса.</small><select id="motionSelect"><option value="on">Включены</option><option value="off">Выключены</option></select></div>
-  <div class="setting"><strong>Плотность карточек</strong><small>Больше воздуха или компактный вид.</small><select id="densitySelect"><option value="normal">Обычная</option><option value="compact">Компактная</option></select></div>
-  <div class="setting"><strong>Данные и персонализация</strong><small>Избранное, имя и настройки хранятся локально в этом браузере. Это не облачный аккаунт.</small><div class="setting-actions"><button class="secondary" id="resetSettings">Сбросить настройки</button><button class="danger" id="clearFavorites">Очистить избранное</button></div></div>
- </section>
+<section class="panel" id="settings">
+<h3>⚙ Настройки платформы</h3>
+
+<div class="setting-row">
+<span>Тема оформления</span>
+<select id="themeSelect">
+<option value="light">Светлая</option>
+<option value="dark">Тёмная</option>
+<option value="system">Системная</option>
+</select>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="setting-row">
+<span>Размер текста</span>
+<select id="fontSelect">
+<option value="normal">Обычный</option>
+<option value="large">Крупный</option>
+</select>
+</div>
+
+<div class="setting-row">
+<span>Карточки</span>
+<select id="densitySelect">
+<option value="normal">Обычные</option>
+<option value="compact">Компактные</option>
+</select>
+</div>
+
+<div class="setting-row">
+<span>Анимации</span>
+<select id="motionSelect">
+<option value="on">Включены</option>
+<option value="off">Выключены</option>
+</select>
+</div>
+
+<button class="secondary" id="resetSettings">Сбросить настройки</button>
+</section>
+
+<div class="notice" style="text-align:center;margin-top:20px">
+KRAKSOMU SYSTEM · <span id="liveClock"></span>
+</div>
+
+<footer>
+KRAKSOMU © 2026 · Digital Universe<br>
+Создаём цифровое будущее.
+</footer>
+
+</main>
+
+<div id="toast"></div>
 
 <script>
 "use strict";
-const products=[
- {id:"ideaforge",name:"IDEAFORGE",desc:"Мастерская идей, концепций и новых проектов.",icon:"✧",tag:"Творчество",group:"creative",tone:"#c79b35",tint:"#fbf4df",url:"./ideaforge/"},
- {id:"gamehub",name:"GAMEHUB",desc:"Игровая вселенная, каталог и мини-игры.",icon:"▣",tag:"Игры",group:"games",tone:"#4c9fe8",tint:"#e8f3fc",url:"./gamehub/"},
- {id:"motion",name:"MOTION",desc:"Пространство для видео, движения и визуальных историй.",icon:"▶",tag:"Медиа",group:"creative",tone:"#e58b78",tint:"#fff0eb",url:"./motion/"},
- {id:"nexus",name:"NEXUS",desc:"Центр полезных инструментов и цифровых помощников.",icon:"⌘",tag:"Инструменты",group:"tools",tone:"#4dbfa8",tint:"#e6f6f1",url:"./nexus/"},
- {id:"code",name:"CODE",desc:"Программирование, эксперименты и разработка.",icon:"</>",tag:"Разработка",group:"tools",tone:"#7d9cc8",tint:"#edf2fa",url:"./code/"}
-];
-const $=id=>document.getElementById(id);
-const safeRead=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}};
-const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
-let filter="all";
-let favorites=safeRead("kraksomu-favs",[]);
+
+const $ = id => document.getElementById(id);
+
+const drawer = $("drawer");
+const drawerBg = $("drawerBg");
+const cards = $("cards");
+
+function toast(message){
+const el=$("toast");
+el.textContent=message;
+el.classList.add("show");
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+
+// МЕНЮ
+function openMenu(){
+drawer.classList.add("show");
+drawerBg.classList.add("show");
+}
+function closeMenu(){
+drawer.classList.remove("show");
+drawerBg.classList.remove("show");
+}
+
+$("menuOpen").addEventListener("click",openMenu);
+$("menuClose").addEventListener("click",closeMenu);
+drawerBg.addEventListener("click",closeMenu);
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeMenu();
+});
+
+// ОТКРЫТИЕ РАЗДЕЛОВ
+function openSection(id){
+const panel=$(id);
+if(!panel)return;
+panel.classList.add("show");
+closeMenu();
+setTimeout(()=>{
+panel.scrollIntoView({behavior:"smooth",block:"start"});
+},100);
+}
+
+drawer.querySelectorAll("[data-panel]").forEach(link=>{
+link.addEventListener("click",e=>{
+e.preventDefault();
+openSection(link.dataset.panel);
+});
+});
+
+drawer.querySelectorAll('a[href^="#"]:not([data-panel])').forEach(link=>{
+link.addEventListener("click",closeMenu);
+});
+
+// ИЗБРАННОЕ
+let favorites=[];
+try{
+favorites=JSON.parse(localStorage.getItem("kraksomu_favorites")||"[]");
 if(!Array.isArray(favorites))favorites=[];
-favorites=favorites.filter(id=>products.some(p=>p.id===id));
-const cards=$("cards"),search=$("search");
-function render(){
- const q=search.value.trim().toLowerCase();
- const list=products.filter(p=>(filter==="all"||p.group===filter||(filter==="favorites"&&favorites.includes(p.id)))&&(`${p.name} ${p.desc} ${p.tag}`).toLowerCase().includes(q));
- $("count").textContent=`${list.length} ${list.length===1?"раздел":"раздела"} доступно`;
- cards.replaceChildren();
- if(!list.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Ничего не найдено. Попробуй другой запрос.";cards.append(empty);return}
- list.forEach(p=>{
-  const article=document.createElement("article");article.className="card";article.style.setProperty("--tone",p.tone);article.style.setProperty("--tint",p.tint);
-  const top=document.createElement("div");top.className="cardtop";
-  const symbol=document.createElement("div");symbol.className="symbol";symbol.textContent=p.icon;
-  const star=document.createElement("button");star.className="star"+(favorites.includes(p.id)?" on":"");star.dataset.star=p.id;star.setAttribute("aria-label",favorites.includes(p.id)?"Убрать из избранного":"В избранное");star.textContent=favorites.includes(p.id)?"★":"☆";
-  top.append(symbol,star);
-  const h=document.createElement("h3");h.textContent=p.name;
-  const desc=document.createElement("p");desc.textContent=p.desc;
-  const foot=document.createElement("div");foot.className="cardfoot";
-  const tag=document.createElement("span");tag.className="tag";tag.textContent=p.tag;
-  const open=document.createElement("button");open.className="open";open.dataset.open=p.id;open.textContent="Перейти →";
-  foot.append(tag,open);article.append(top,h,desc,foot);cards.append(article);
- });
-}
-function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2300)}
-function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;safeWrite("kraksomu-last-world",p.id);location.href=p.url}
-cards.addEventListener("click",e=>{cards.addEventListener("click", e => {
-  const star = e.target.closest("[data-star]");
-  if (star) {
-    const id = star.dataset.star;
-    favorites = favorites.includes(id)
-      ? favorites.filter(x => x !== id)
-      : [...favorites, id];
+}catch(e){favorites=[];}
 
-    safeWrite("kraksomu-favs", favorites);
-    render();
-    toast("Избранное обновлено");
-    return;
-  }
-
-  const open = e.target.closest("[data-open]");
-  if (open) openProduct(open.dataset.open);
-});
-
-search.addEventListener("input", render);
-
-function setMenu(open) {
-  document.body.classList.toggle("menu-open", open);
-  $("menuBtn").setAttribute("aria-expanded", String(open));
-  $("drawer").setAttribute("aria-hidden", String(!open));
+function saveFavorites(){
+localStorage.setItem("kraksomu_favorites",JSON.stringify(favorites));
 }
 
-$("menuBtn").addEventListener("click", () => {
-  setMenu(!document.body.classList.contains("menu-open"));
+function updateStars(){
+cards.querySelectorAll("[data-star]").forEach(star=>{
+const active=favorites.includes(star.dataset.star);
+star.classList.toggle("active",active);
+star.textContent=active?"★":"☆";
 });
-$("closeMenu").addEventListener("click", () => setMenu(false));
-$("backdrop").addEventListener("click", () => setMenu(false));
-
-document.querySelectorAll("[data-filter]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    filter = btn.dataset.filter;
-    document.querySelectorAll("[data-filter]").forEach(b =>
-      b.classList.toggle("active", b === btn)
-    );
-    render();
-    setMenu(false);
-    $("cards").scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-const defaultSettings = {
-  theme: "light",
-  accent: "mint",
-  font: "1",
-  motion: "on",
-  density: "normal"
-};
-
-let settings = {
-  ...defaultSettings,
-  ...safeRead("kraksomu-settings", {})
-};
-
-const palettes = {
-  mint: ["#4dbba8", "#4b9fe8"],
-  ocean: ["#3988bd", "#64b5d5"],
-  sunset: ["#e58b78", "#e8b84f"],
-  green: ["#4aab78", "#8abf72"]
-};
-
-function applySettings() {
-  const dark = settings.theme === "dark" ||
-    (settings.theme === "system" &&
-     window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-  document.body.classList.toggle("dark", dark);
-  document.body.classList.toggle("calm", settings.motion === "off");
-  document.body.classList.toggle("compact", settings.density === "compact");
-
-  document.documentElement.style.setProperty(
-    "--font-scale", settings.font
-  );
-
-  const colors = palettes[settings.accent] || palettes.mint;
-  document.documentElement.style.setProperty("--mint", colors[0]);
-  document.documentElement.style.setProperty("--blue", colors[1]);
-
-  $("themeSelect").value = settings.theme;
-  $("accentSelect").value = settings.accent;
-  $("fontSizeSelect").value = settings.font;
-  $("motionSelect").value = settings.motion;
-  $("densitySelect").value = settings.density;
-
-  document.querySelector('meta[name="theme-color"]')
-    .setAttribute("content", dark ? "#18232d" : "#f4f7fb");
 }
 
-function saveSettings() {
-  safeWrite("kraksomu-settings", settings);
-  applySettings();
+function renderFavorites(){
+const list=$("favoriteList");
+list.innerHTML="";
+
+if(!favorites.length){
+list.innerHTML='<div class="empty">Пока ничего нет. Добавь продукты кнопкой ☆.</div>';
+return;
 }
 
-function openSettings() {
-  $("settingsModal").classList.add("show");
-  setMenu(false);
+favorites.forEach(id=>{
+const original=cards.querySelector('[data-star="'+id+'"]');
+if(!original)return;
+const copy=original.closest(".card").cloneNode(true);
+copy.querySelector(".star")?.remove();
+list.appendChild(copy);
+});
 }
 
-function closeSettings() {
-  $("settingsModal").classList.remove("show");
-}
+cards.addEventListener("click",e=>{
+const star=e.target.closest("[data-star]");
+if(!star)return;
 
-$("settingsBtn").addEventListener("click", openSettings);
-$("drawerSettings").addEventListener("click", openSettings);
-$("closeSettings").addEventListener("click", closeSettings);
+const id=star.dataset.star;
+favorites=favorites.includes(id)
+?favorites.filter(item=>item!==id)
+:[...favorites,id];
 
-$("settingsModal").addEventListener("click", e => {
-  if (e.target === $("settingsModal")) closeSettings();
+saveFavorites();
+updateStars();
+renderFavorites();
+toast("Избранное обновлено");
 });
 
-$("themeSelect").addEventListener("change", e => {
-  settings.theme = e.target.value;
-  saveSettings();
+// ПОИСК
+$("searchInput").addEventListener("input",e=>{
+const query=e.target.value.trim().toLowerCase();
+cards.querySelectorAll(".card").forEach(card=>{
+const content=(card.dataset.name+" "+card.innerText).toLowerCase();
+card.style.display=content.includes(query)?"":"none";
+});
 });
 
-$("accentSelect").addEventListener("change", e => {
-  settings.accent = e.target.value;
-  saveSettings();
-});
-
-$("fontSizeSelect").addEventListener("change", e => {
-  settings.font = e.target.value;
-  saveSettings();
-});
-
-$("motionSelect").addEventListener("change", e => {
-  settings.motion = e.target.value;
-  saveSettings();
-});
-
-$("densitySelect").addEventListener("change", e => {
-  settings.density = e.target.value;
-  saveSettings();
-});
-
-$("resetSettings").addEventListener("click", () => {
-  settings = { ...defaultSettings };
-  saveSettings();
-  toast("Настройки сброшены");
-});
-
-$("clearFavorites").addEventListener("click", () => {
-  favorites = [];
-  safeWrite("kraksomu-favs", favorites);
-  render();
-  toast("Избранное очищено");
-});
-
-$("randomBtn").addEventListener("click", () => {
-  const available = products.filter(p => p.id !== safeRead("kraksomu-last-world", ""));
-  const pool = available.length ? available : products;
-  const choice = pool[Math.floor(Math.random() * pool.length)];
-  openProduct(choice.id);
-});
-
-$("ideasBtn").addEventListener("click", () => {
-  $("ideaPanel").scrollIntoView({ behavior: "smooth" });
-  $("ideaTopic").focus();
-});
-
-const ideas = [
-  "Создай необычную игру с собственной системой уровней.",
-  "Разработай приложение, объединяющее полезные инструменты.",
-  "Придумай цифровой мир с секретами и достижениями.",
-  "Создай интерактивную карту с интересными заданиями.",
-  "Разработай помощника для начинающих программистов."
+// СЛУЧАЙНЫЙ ПРОДУКТ
+const productLinks=[
+"./ideaforge/",
+"./gamehub/",
+"./motion/",
+"./nexus/",
+"./code/"
 ];
 
-function generateIdea() {
-  const topic = $("ideaTopic").value.trim();
-  const idea = ideas[Math.floor(Math.random() * ideas.length)];
-
-  $("ideaResult").textContent =
-    (topic ? "Тема: " + topic + ". " : "") + idea;
+function openRandom(){
+const link=productLinks[Math.floor(Math.random()*productLinks.length)];
+location.href=link;
 }
 
-$("generateBtn").addEventListener("click", generateIdea);
+$("randomButton").addEventListener("click",openRandom);
+$("randomQuick").addEventListener("click",openRandom);
 
-$("copyIdea").addEventListener("click", async () => {
-  const text = $("ideaResult").textContent;
+// ГЕНЕРАТОР ИДЕЙ
+const ideas=[
+"Создать собственную мини-игру для GAMEHUB.",
+"Разработать каталог полезных Android-приложений.",
+"Создать редактор пиксельных изображений.",
+"Сделать интерактивную карту цифровой вселенной.",
+"Разработать систему достижений KRAKSOMU.",
+"Создать браузерную гоночную игру.",
+"Сделать конструктор игровых уровней.",
+"Создать библиотеку бесплатных инструментов.",
+"Разработать собственный файловый менеджер.",
+"Создать систему профилей KRAKSOMU.",
+"Добавить центр уведомлений.",
+"Сделать коллекцию оригинальных обоев."
+];
 
-  try {
-    await navigator.clipboard.writeText(text);
-    toast("Идея скопирована");
-  } catch {
-    toast("Копирование недоступно в этом браузере");
-  }
-});
-
-$("saveProfile").addEventListener("click", () => {
-  const name = $("profileName").value.trim();
-
-  if (!name) {
-    toast("Введи имя");
-    return;
-  }
-
-  safeWrite("kraksomu-profile", name);
-  updateProfile();
-  toast("Профиль сохранён");
-});
-
-function updateProfile() {
-  const name = safeRead("kraksomu-profile", "");
-  $("profileName").value = name;
-  $("profileGreeting").textContent =
-    name ? "Привет, " + name + "!" : "Привет, исследователь!";
-  $("avatar").textContent = name ? name[0].toUpperCase() : "K";
+function generateIdea(){
+$("ideaText").textContent=ideas[Math.floor(Math.random()*ideas.length)];
+openSection("ideaPanel");
 }
 
-$("lastWorldBtn").addEventListener("click", () => {
-  const id = safeRead("kraksomu-last-world", "");
-  if (products.some(p => p.id === id)) openProduct(id);
-  else toast("Ты ещё не открывал миры");
+$("ideaButton").addEventListener("click",generateIdea);
+$("newIdea").addEventListener("click",generateIdea);
+
+// ЗАМЕТКИ
+const notesText=$("notesText");
+notesText.value=localStorage.getItem("kraksomu_notes")||"";
+
+notesText.addEventListener("input",()=>{
+localStorage.setItem("kraksomu_notes",notesText.value);
+$("notesStatus").textContent="✓ Сохранено";
 });
 
-$("favoritesBtn").addEventListener("click", () => {
-  filter = "favorites";
-  document.querySelectorAll("[data-filter]").forEach(btn =>
-    btn.classList.toggle("active", btn.dataset.filter === "favorites")
-  );
-  render();
-  $("cards").scrollIntoView({ behavior: "smooth" });
+$("notesQuick").addEventListener("click",()=>openSection("notes"));
+
+$("clearNotes").addEventListener("click",()=>{
+if(confirm("Удалить все заметки?")){
+notesText.value="";
+localStorage.removeItem("kraksomu_notes");
+$("notesStatus").textContent="Заметки очищены.";
+toast("Заметки очищены");
+}
 });
 
-$("launcherBtn").addEventListener("click", () => {
-  filter = "all";
-  search.value = "";
-  render();
-  $("cards").scrollIntoView({ behavior: "smooth" });
+// ЗАДАЧИ
+const dailyTasks=[
+"Придумай новую функцию KRAKSOMU.",
+"Проверь один из своих проектов.",
+"Запиши идею для GAMEHUB.",
+"Улучши одну деталь сайта.",
+"Придумай название новой технологии.",
+"Найди интересную идею для IDEAFORGE.",
+"Продумай новую функцию NEXUS.",
+"Создай план следующего обновления.",
+"Проверь работу меню и ссылок.",
+"Придумай новую игру."
+];
+
+function changeDailyTask(){
+$("dailyTask").textContent=dailyTasks[Math.floor(Math.random()*dailyTasks.length)];
+$("dailyStatus").textContent="";
+}
+
+$("newDaily").addEventListener("click",changeDailyTask);
+$("dailyQuick").addEventListener("click",()=>openSection("daily"));
+
+$("completeDaily").addEventListener("click",()=>{
+$("dailyStatus").textContent="✓ Задача отмечена выполненной!";
+toast("Задача выполнена!");
 });
 
-$("kmailInfo").addEventListener("click", () => {
-  toast("KMAIL пока находится в разработке");
+// ПОДДЕРЖКА
+$("copySupport").addEventListener("click",async()=>{
+try{
+await navigator.clipboard.writeText("nepro67@gmail.com");
+toast("Адрес скопирован!");
+$("copySupport").textContent="✓ Скопировано";
+}catch(e){
+toast("Почта: nepro67@gmail.com");
+}
 });
 
-$("supportBtn").addEventListener("click", () => {
-  location.href = "mailto:nepro67@gmail.com";
+$("emailSupport").addEventListener("click",()=>{
+location.href="mailto:nepro67@gmail.com";
 });
 
-$("profileBtn").addEventListener("click", () => {
-  setMenu(false);
-  $("profilePanel").scrollIntoView({ behavior: "smooth" });
+// НАВИГАЦИЯ
+$("exploreButton").addEventListener("click",()=>{
+$("products").scrollIntoView({behavior:"smooth"});
 });
 
-$("updatesBtn").addEventListener("click", () => {
-  setMenu(false);
-  $("updatesPanel").scrollIntoView({ behavior: "smooth" });
+// НАСТРОЙКИ
+function applyTheme(theme){
+let actual=theme;
+if(theme==="system"){
+actual=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+}
+document.body.classList.toggle("dark",actual==="dark");
+$("themeButton").textContent=actual==="dark"?"☀":"☾";
+}
+
+function loadSettings(){
+const theme=localStorage.getItem("kraksomu_theme")||"light";
+const font=localStorage.getItem("kraksomu_font")||"normal";
+const density=localStorage.getItem("kraksomu_density")||"normal";
+const motion=localStorage.getItem("kraksomu_motion")||"on";
+
+$("themeSelect").value=theme;
+$("fontSelect").value=font;
+$("densitySelect").value=density;
+$("motionSelect").value=motion;
+
+applyTheme(theme);
+document.body.classList.toggle("large-text",font==="large");
+document.body.classList.toggle("compact",density==="compact");
+document.body.classList.toggle("no-motion",motion==="off");
+}
+
+$("themeSelect").addEventListener("change",e=>{
+localStorage.setItem("kraksomu_theme",e.target.value);
+applyTheme(e.target.value);
 });
 
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    setMenu(false);
-    closeSettings();
-  }
+$("fontSelect").addEventListener("change",e=>{
+localStorage.setItem("kraksomu_font",e.target.value);
+document.body.classList.toggle("large-text",e.target.value==="large");
 });
 
-window.matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", () => {
-    if (settings.theme === "system") applySettings();
-  });
-
-applySettings();
-updateProfile();
-render();
-</script>
-</body>
-</html>
+$("densitySelect"
